@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoFi-Invest Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:#102b4e;
+      --blue:#0875ed;
+      --light-blue:#edf4ff;
+      --background:#f4f7fb;
+      --border:#dde5ef;
+      --text:#172b46;
+      --muted:#74839a;
+      --white:#fff;
+      --green:#13865e;
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      min-height:100vh;
+      font-family:Inter,Arial,sans-serif;
+      background:var(--background);
+      color:var(--text);
+    }
+    button { font:inherit; cursor:pointer; }
+    .hidden { display:none !important; }
+
+    .sidebar {
+      position:fixed;
+      inset:0 auto 0 0;
+      width:250px;
+      background:var(--white);
+      border-right:1px solid var(--border);
+      padding:28px 22px;
+      display:flex;
+      flex-direction:column;
+      z-index:10;
+    }
+    .logo { font-size:23px; font-weight:800; margin-bottom:42px; }
+    .logo span { color:var(--blue); }
+    .nav { display:grid; gap:8px; }
+    .nav button {
+      border:0;
+      background:transparent;
+      color:#607089;
+      padding:13px 14px;
+      border-radius:8px;
+      text-align:left;
+      font-weight:600;
+      font-size:14px;
+    }
+    .nav button.active,
+    .nav button:hover { background:var(--light-blue); color:var(--blue); }
+
+    .main {
+      margin-left:250px;
+      min-height:100vh;
+      padding:42px 48px;
+    }
+    .top {
+     
