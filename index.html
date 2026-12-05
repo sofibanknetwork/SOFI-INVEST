@@ -5,14 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b4e">
-  <meta name="description" content="Investment brokerage customer portal">
-  <title>Invest | Brokerage Account</title>
+  <meta name="description" content="SoFi-Invest independent financial services platform.">
+  <title>SoFi-Invest | Financial Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --navy: #102b4e;
       --blue: #0875ed;
-      --light: #f4f7fb;
+      --light-blue: #eaf3ff;
+      --light: #f5f8fc;
       --text: #172b46;
       --muted: #718096;
       --border: #e1e7ef;
@@ -32,18 +37,15 @@
       background: var(--light);
       color: var(--text);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    button, input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
 
     .topbar {
-      height: 76px;
+      min-height: 70px;
       background: white;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -54,120 +56,149 @@
 
     .logo {
       color: var(--navy);
-      font-size: 27px;
-      font-weight: 850;
+      font-size: 23px;
+      font-weight: 800;
       letter-spacing: -1px;
     }
 
-    .logo span {
-      color: var(--blue);
-    }
+    .logo span { color: var(--blue); }
 
     .topbar small {
       color: var(--muted);
+      font-size: 12px;
     }
 
+    main { flex: 1; }
+
     .auth-layout {
-      min-height: calc(100vh - 76px);
+      min-height: 690px;
       display: grid;
-      grid-template-columns: 1fr 460px;
-      gap: 50px;
+      grid-template-columns: 1fr 430px;
+      gap: 65px;
       align-items: center;
       max-width: 1160px;
       margin: auto;
-      padding: 55px 25px;
+      padding: 65px 25px;
     }
 
-    .intro h1 {
-      font-size: clamp(38px, 5vw, 58px);
-      line-height: 1.1;
-      letter-spacing: -2px;
-      max-width: 580px;
-      margin: 18px 0;
-    }
-
-    .intro h1 span {
-      color: var(--blue);
-    }
-
-    .intro p {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.8;
-      max-width: 490px;
-    }
+    .intro { padding-bottom: 15px; }
 
     .eyebrow {
       color: var(--blue);
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 2px;
+      margin-bottom: 23px;
+    }
+
+    .intro h1 {
+      font-size: clamp(34px, 4.5vw, 49px);
+      line-height: 1.16;
+      letter-spacing: -1.8px;
+      max-width: 540px;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    .intro h1 span { color: var(--blue); }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 465px;
+    }
+
+    .intro-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      background: var(--light-blue);
+      border-radius: 50%;
+      color: var(--blue);
     }
 
     .auth-card {
       background: white;
       border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 34px;
-      box-shadow: 0 15px 45px rgba(16,43,78,.08);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 15px 45px rgba(16,43,78,.07);
     }
 
     .auth-card h2 {
-      font-size: 27px;
+      font-size: 24px;
+      letter-spacing: -.6px;
       margin-bottom: 8px;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-      margin-bottom: 25px;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 24px;
     }
 
-    .field {
-      margin-bottom: 17px;
-    }
+    .field { margin-bottom: 17px; }
 
     .field label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .field input {
       width: 100%;
-      height: 49px;
+      height: 47px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 0 13px;
       outline: none;
       background: white;
       color: var(--text);
+      font-size: 13px;
     }
 
     .field input:focus {
       border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(8,117,237,.1);
+      box-shadow: 0 0 0 3px rgba(8,117,237,.09);
     }
 
     .primary {
       width: 100%;
       border: 0;
-      height: 50px;
+      height: 48px;
       background: var(--blue);
       color: white;
-      font-weight: 750;
-      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 7px;
       margin-top: 8px;
       transition: .2s;
     }
 
-    .primary:hover {
-      background: #0562ca;
-    }
+    .primary:hover { background: #0562ca; }
 
-    .primary:disabled {
+    .primary:disabled,
+    .secondary:disabled {
       opacity: .6;
       cursor: wait;
     }
@@ -175,22 +206,22 @@
     .switch {
       text-align: center;
       color: var(--muted);
-      font-size: 13px;
-      margin-top: 22px;
+      font-size: 12px;
+      margin-top: 21px;
     }
 
     .link {
       color: var(--blue);
       background: none;
       border: none;
-      font-weight: 750;
+      font-weight: 700;
+      font-size: 12px;
     }
 
     .forgot {
       display: block;
       text-align: right;
-      margin: -5px 0 18px;
-      font-size: 12px;
+      margin: -3px 0 15px;
     }
 
     .remember {
@@ -199,7 +230,7 @@
       gap: 8px;
       color: var(--muted);
       font-size: 12px;
-      margin: 5px 0 17px;
+      margin: 5px 0 16px;
     }
 
     .remember input {
@@ -210,36 +241,23 @@
 
     .message {
       display: none;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 17px;
-      font-size: 13px;
+      border-radius: 7px;
+      padding: 11px;
+      margin-bottom: 15px;
+      font-size: 12px;
       line-height: 1.5;
     }
 
-    .message.show {
-      display: block;
-    }
+    .message.show { display: block; }
+    .message.error { color: var(--red); background: #fff0f0; }
+    .message.success { color: var(--green); background: #eaf8f1; }
 
-    .message.error {
-      color: var(--red);
-      background: #fff0f0;
-    }
-
-    .message.success {
-      color: var(--green);
-      background: #eaf8f1;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     .dashboard {
-      min-height: calc(100vh - 76px);
-      padding: 45px 7%;
-      max-width: 1250px;
+      max-width: 1200px;
       margin: auto;
+      padding: 45px 7%;
     }
 
     .dashboard-header {
@@ -247,70 +265,66 @@
       justify-content: space-between;
       align-items: center;
       gap: 20px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .dashboard-header h1 {
-      font-size: 29px;
+      font-size: 25px;
       margin-bottom: 7px;
     }
 
     .dashboard-header p {
       color: var(--muted);
+      font-size: 13px;
     }
 
     .secondary {
       background: white;
       border: 1px solid var(--border);
       color: var(--navy);
-      border-radius: 8px;
-      padding: 11px 17px;
+      border-radius: 7px;
+      padding: 11px 16px;
+      font-size: 12px;
       font-weight: 700;
-    }
-
-    .secondary:disabled {
-      opacity: .6;
-      cursor: wait;
     }
 
     .balance-card {
       background: var(--navy);
       color: white;
-      border-radius: 16px;
-      padding: 30px;
+      border-radius: 13px;
+      padding: 27px;
       max-width: 600px;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
     }
 
-    .balance-card small {
-      color: #c4d4e7;
-    }
+    .balance-card small { color: #c4d4e7; }
 
     .balance-card h2 {
-      font-size: 32px;
-      margin: 14px 0;
+      font-size: 24px;
+      margin: 12px 0;
     }
 
     .dashboard-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     .panel {
       background: white;
-      padding: 25px;
+      padding: 23px;
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 11px;
     }
 
     .panel h3 {
+      font-size: 15px;
       margin-bottom: 14px;
     }
 
     .panel p {
-      font-size: 14px;
-      line-height: 1.8;
+      font-size: 12px;
+      line-height: 2;
       color: var(--muted);
       overflow-wrap: anywhere;
     }
@@ -321,73 +335,83 @@
       background: #eaf8f1;
       color: var(--green);
       border-radius: 20px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       margin-top: 12px;
     }
 
     .notice {
-      margin-top: 22px;
+      margin-top: 20px;
       background: #fff8e8;
       color: #785b1a;
-      padding: 15px;
-      border-radius: 9px;
-      font-size: 13px;
-      line-height: 1.6;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.7;
     }
 
     .footer {
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 25px 7%;
       text-align: center;
-      padding: 25px;
       color: var(--muted);
       font-size: 11px;
-      line-height: 1.8;
+      line-height: 1.9;
+    }
+
+    .footer strong {
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .footer-links {
+      margin: 8px 0;
+      color: var(--navy);
     }
 
     @media(max-width: 850px) {
       .auth-layout {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 35px;
+        max-width: 550px;
       }
 
-      .intro {
-        text-align: center;
-      }
+      .intro { text-align: center; }
 
-      .intro h1,
-      .intro p {
+      .intro h1, .intro p {
         margin-left: auto;
         margin-right: auto;
       }
 
+      .intro-features { justify-content: center; }
+
       .auth-card {
         width: 100%;
-        max-width: 500px;
+        max-width: 480px;
         margin: auto;
       }
     }
 
     @media(max-width: 550px) {
-      .auth-card {
-        padding: 24px 19px;
-      }
+      .auth-layout { padding: 42px 19px; }
 
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
+      .auth-card { padding: 25px 20px; }
+
+      .dashboard-grid { grid-template-columns: 1fr; }
 
       .dashboard-header {
         align-items: flex-start;
         flex-direction: column;
       }
 
-      .dashboard {
-        padding: 30px 18px;
-      }
+      .dashboard { padding: 30px 18px; }
 
-      .topbar {
-        padding: 0 18px;
-      }
+      .topbar { padding: 0 18px; }
+
+      .logo { font-size: 21px; }
+
+      .intro h1 { font-size: 35px; }
     }
   </style>
 </head>
@@ -395,62 +419,70 @@
 <body>
 
 <header class="topbar">
-  <div class="logo">Invest<span>.</span></div>
-  <small id="headerLabel">Secure account access</small>
+  <div class="logo">SoFi-Invest<span>.</span></div>
+  <small id="headerLabel">Account access</small>
 </header>
 
 <main>
 
-  <!-- AUTHENTICATION AREA -->
   <section id="authArea" class="auth-layout">
 
     <div class="intro">
-      <div class="eyebrow">INVESTMENT BROKERAGE</div>
+      <div class="eyebrow">FINANCIAL SERVICES</div>
 
       <h1>
-        Build your future with
-        <span>confidence.</span>
+        Your financial journey,
+        <span>built with confidence.</span>
       </h1>
 
       <p>
-        Access your investment account, manage your profile
-        and stay connected to your financial journey.
+        Welcome to SoFi-Invest. Access your customer
+        profile, manage your account information and
+        stay connected to your financial goals through
+        one convenient platform.
       </p>
+
+      <div class="intro-features">
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          Account access
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          Profile management
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          Email verification
+        </div>
+      </div>
     </div>
 
     <div class="auth-card">
 
-      <!-- LOGIN FORM -->
       <form id="loginForm">
 
         <h2>Welcome back</h2>
-
         <p class="subtitle">
-          Sign in to your brokerage account.
+          Sign in to access your SoFi-Invest account.
         </p>
 
         <div id="loginMessage" class="message" role="alert"></div>
 
         <div class="field">
           <label for="loginEmail">Email address</label>
-          <input
-            id="loginEmail"
-            type="email"
+          <input id="loginEmail" type="email"
             autocomplete="username"
-            placeholder="you@example.com"
-            required
-          >
+            placeholder="you@example.com" required>
         </div>
 
         <div class="field">
           <label for="loginPassword">Password</label>
-          <input
-            id="loginPassword"
-            type="password"
+          <input id="loginPassword" type="password"
             autocomplete="current-password"
-            placeholder="Enter your password"
-            required
-          >
+            placeholder="Enter your password" required>
         </div>
 
         <label class="remember">
@@ -458,17 +490,11 @@
           Remember me
         </label>
 
-        <button
-          type="button"
-          class="link forgot"
-          id="forgotButton"
-        >
+        <button type="button" class="link forgot" id="forgotButton">
           Forgot password?
         </button>
 
-        <button class="primary" type="submit">
-          Sign in
-        </button>
+        <button class="primary" type="submit">Sign in</button>
 
         <p class="switch">
           New customer?
@@ -479,67 +505,44 @@
 
       </form>
 
-      <!-- REGISTRATION FORM -->
       <form id="registerForm" class="hidden">
 
         <h2>Create account</h2>
-
         <p class="subtitle">
-          Open your customer profile.
+          Set up your customer profile.
         </p>
 
         <div id="registerMessage" class="message" role="alert"></div>
 
         <div class="field">
           <label for="fullName">Full name</label>
-          <input
-            id="fullName"
-            type="text"
-            autocomplete="name"
-            minlength="2"
-            placeholder="Your full name"
-            required
-          >
+          <input id="fullName" type="text"
+            autocomplete="name" minlength="2"
+            placeholder="Your full name" required>
         </div>
 
         <div class="field">
           <label for="registerEmail">Email address</label>
-          <input
-            id="registerEmail"
-            type="email"
+          <input id="registerEmail" type="email"
             autocomplete="email"
-            placeholder="you@example.com"
-            required
-          >
+            placeholder="you@example.com" required>
         </div>
 
         <div class="field">
           <label for="registerPassword">Password</label>
-          <input
-            id="registerPassword"
-            type="password"
-            autocomplete="new-password"
-            minlength="8"
-            placeholder="At least 8 characters"
-            required
-          >
+          <input id="registerPassword" type="password"
+            autocomplete="new-password" minlength="8"
+            placeholder="At least 8 characters" required>
         </div>
 
         <div class="field">
           <label for="confirmPassword">Confirm password</label>
-          <input
-            id="confirmPassword"
-            type="password"
-            autocomplete="new-password"
-            minlength="8"
-            placeholder="Enter password again"
-            required
-          >
+          <input id="confirmPassword" type="password"
+            autocomplete="new-password" minlength="8"
+            placeholder="Enter password again" required>
         </div>
 
-        <button class="primary" type="submit">
-          Create account
-        </button>
+        <button class="primary" type="submit">Create account</button>
 
         <p class="switch">
           Already registered?
@@ -550,11 +553,9 @@
 
       </form>
 
-      <!-- PASSWORD RESET FORM -->
       <form id="resetForm" class="hidden">
 
         <h2>Reset password</h2>
-
         <p class="subtitle">
           Enter your email to receive a password reset link.
         </p>
@@ -563,13 +564,9 @@
 
         <div class="field">
           <label for="resetEmail">Email address</label>
-          <input
-            id="resetEmail"
-            type="email"
+          <input id="resetEmail" type="email"
             autocomplete="email"
-            placeholder="you@example.com"
-            required
-          >
+            placeholder="you@example.com" required>
         </div>
 
         <button class="primary" type="submit">
@@ -587,95 +584,64 @@
     </div>
   </section>
 
-  <!-- CUSTOMER DASHBOARD -->
   <section id="dashboard" class="dashboard hidden">
 
     <div class="dashboard-header">
-
       <div>
         <h1>
           Welcome, <span id="customerName">Customer</span>
         </h1>
-
-        <p>Your brokerage account overview.</p>
+        <p>Your SoFi-Invest customer account overview.</p>
       </div>
 
       <button class="secondary" id="logoutButton">
         Sign out
       </button>
-
     </div>
 
     <div class="balance-card">
       <small>Customer account</small>
-
-      <h2 id="accountStatus">Account active</h2>
-
-      <small id="verificationStatus">
-        Checking verification...
-      </small>
+      <h2 id="accountStatus">Account access</h2>
+      <small id="verificationStatus">Checking verification...</small>
     </div>
 
     <div class="dashboard-grid">
 
       <div class="panel">
-
         <h3>Customer profile</h3>
 
-        <p>
-          Name:
-          <strong id="profileName"></strong>
-        </p>
+        <p>Name: <strong id="profileName"></strong></p>
+        <p>Email: <strong id="profileEmail"></strong></p>
+        <p>Customer ID: <strong id="profileId"></strong></p>
 
-        <p>
-          Email:
-          <strong id="profileEmail"></strong>
-        </p>
-
-        <p>
-          Customer ID:
-          <strong id="profileId"></strong>
-        </p>
-
-        <span class="status">
-          Authenticated account
-        </span>
-
+        <span class="status">Authenticated account</span>
       </div>
 
       <div class="panel">
-
         <h3>Email verification</h3>
 
         <p id="emailStatus">
           Verification status will appear here.
         </p>
 
-        <button
-          id="verifyButton"
-          class="secondary"
-          style="margin-top:15px"
-        >
+        <button id="verifyButton" class="secondary"
+          style="margin-top:15px">
           Send verification email
         </button>
 
-        <button
-          id="refreshVerification"
-          class="secondary"
-          style="margin-top:10px"
-        >
+        <button id="refreshVerification" class="secondary"
+          style="margin-top:10px">
           Refresh verification status
         </button>
-
       </div>
 
     </div>
 
     <div class="notice">
-      Your customer account is connected to Firebase.
-      Investment balances, trades, deposits and withdrawals
-      require additional secure backend and regulated
-      brokerage integrations.
+      Your account profile is connected to Firebase.
+      Investment balances, trading, deposits and withdrawals
+      require additional secure backend services and
+      appropriate regulatory authorization.
     </div>
 
   </section>
@@ -683,12 +649,23 @@
 </main>
 
 <footer class="footer">
-  Independent brokerage website project.
-  Not affiliated with or endorsed by SoFi.
+  <strong>SoFi-Invest</strong>
+
+  <div class="footer-links">
+    Financial services and customer account access
+  </div>
+
+  <div>
+    © 2026 SoFi-Invest. All rights reserved.
+  </div>
+
+  <div>
+    SoFi-Invest is an independent business and is not
+    affiliated with or endorsed by Social Finance, Inc. (SoFi).
+  </div>
 </footer>
 
 
-<!-- FIREBASE JAVASCRIPT -->
 <script type="module">
 
   import { initializeApp } from
@@ -719,296 +696,154 @@
     "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 
-  // =====================================
   // FIREBASE CONFIGURATION
-  // =====================================
 
   const firebaseConfig = {
-
-    // COPY YOUR COMPLETE API KEY FROM FIREBASE
     apiKey: "AIzaSyDrt0qTap--Ns6QSURZO7TiGjXBaNE8gpM",
-
     authDomain: "sofi-invest.firebaseapp.com",
-
     projectId: "sofi-invest",
-
     storageBucket: "sofi-invest.firebasestorage.app",
-
     messagingSenderId: "999078951794",
-
     appId: "1:999078951794:web:6064de162fbdb1cd473beb"
-
   };
 
 
-  // =====================================
-  // INITIALIZE FIREBASE ONCE
-  // =====================================
+  // INITIALIZE FIREBASE
 
   const app = initializeApp(firebaseConfig);
-
   const auth = getAuth(app);
-
   const db = getFirestore(app);
-
-
-  // =====================================
-  // PAGE ELEMENTS
-  // =====================================
 
   const $ = id => document.getElementById(id);
 
   const authArea = $("authArea");
-
   const dashboard = $("dashboard");
 
   const forms = {
-
     login: $("loginForm"),
-
     register: $("registerForm"),
-
     reset: $("resetForm")
-
   };
 
 
-  // =====================================
   // FORM NAVIGATION
-  // =====================================
 
   function showForm(name) {
-
     Object.entries(forms).forEach(([key, form]) => {
-
       form.classList.toggle("hidden", key !== name);
-
     });
 
     document.querySelectorAll(".message").forEach(el => {
-
       el.className = "message";
-
       el.textContent = "";
-
     });
-
   }
 
-
-  $("showRegister").addEventListener("click", () => {
-
-    showForm("register");
-
-  });
-
-
-  $("showLogin").addEventListener("click", () => {
-
-    showForm("login");
-
-  });
-
-
-  $("backToLogin").addEventListener("click", () => {
-
-    showForm("login");
-
-  });
-
+  $("showRegister").addEventListener("click", () => showForm("register"));
+  $("showLogin").addEventListener("click", () => showForm("login"));
+  $("backToLogin").addEventListener("click", () => showForm("login"));
 
   $("forgotButton").addEventListener("click", () => {
-
     $("resetEmail").value = $("loginEmail").value.trim();
-
     showForm("reset");
-
   });
 
 
-  // =====================================
-  // DISPLAY MESSAGES
-  // =====================================
+  // MESSAGES
 
   function message(id, text, type = "error") {
-
     const element = $(id);
-
     element.textContent = text;
-
     element.className = `message show ${type}`;
-
   }
 
 
-  // =====================================
-  // FIREBASE ERROR HANDLING
-  // =====================================
+  // ERROR HANDLING
 
   function firebaseError(error) {
-
     const errors = {
-
-      "auth/email-already-in-use":
-        "This email already has an account.",
-
-      "auth/invalid-email":
-        "Please enter a valid email address.",
-
-      "auth/weak-password":
-        "Choose a stronger password.",
-
-      "auth/invalid-credential":
-        "Email or password is incorrect.",
-
-      "auth/user-disabled":
-        "This account has been disabled.",
-
-      "auth/too-many-requests":
-        "Too many attempts. Try again later.",
-
-      "auth/network-request-failed":
-        "Check your internet connection.",
-
-      "auth/operation-not-allowed":
-        "Enable Email/Password in Firebase Authentication.",
-
-      "auth/unauthorized-domain":
-        "Add your website domain to Firebase authorized domains.",
-
-      "permission-denied":
-        "Firestore permission denied. Check your database rules."
-
+      "auth/email-already-in-use": "This email already has an account.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Choose a stronger password.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/user-disabled": "This account has been disabled.",
+      "auth/too-many-requests": "Too many attempts. Try again later.",
+      "auth/network-request-failed": "Check your internet connection.",
+      "auth/operation-not-allowed": "Enable Email/Password in Firebase Authentication.",
+      "auth/unauthorized-domain": "Add your website domain to Firebase authorized domains.",
+      "permission-denied": "Firestore permission denied. Check your database rules."
     };
 
     return errors[error.code] ||
       "Something went wrong. Please try again.";
-
   }
 
 
-  // =====================================
   // BUTTON LOADING
-  // =====================================
 
   async function withButton(button, operation) {
-
     const original = button.textContent;
 
     button.disabled = true;
-
     button.textContent = "Please wait...";
 
     try {
-
       await operation();
-
     } finally {
-
       button.disabled = false;
-
       button.textContent = original;
-
     }
-
   }
 
 
-  // =====================================
-  // CUSTOMER REGISTRATION
-  // =====================================
+  // REGISTRATION
 
   forms.register.addEventListener("submit", async event => {
-
     event.preventDefault();
 
-    const button = forms.register.querySelector(
-      'button[type="submit"]'
-    );
+    const button = forms.register.querySelector('button[type="submit"]');
 
     const name = $("fullName").value.trim();
-
     const email = $("registerEmail").value.trim();
-
     const password = $("registerPassword").value;
-
     const confirm = $("confirmPassword").value;
 
-
     if (name.length < 2) {
-
       message("registerMessage", "Enter your full name.");
-
       return;
-
     }
-
 
     if (password.length < 8) {
-
-      message(
-        "registerMessage",
-        "Password must contain at least 8 characters."
-      );
-
+      message("registerMessage", "Password must contain at least 8 characters.");
       return;
-
     }
-
 
     if (password !== confirm) {
-
-      message(
-        "registerMessage",
-        "Your passwords do not match."
-      );
-
+      message("registerMessage", "Your passwords do not match.");
       return;
-
     }
 
-
     try {
-
       await withButton(button, async () => {
-
         const credential = await createUserWithEmailAndPassword(
-          auth,
-          email,
-          password
+          auth, email, password
         );
 
         const user = credential.user;
 
-
-        await updateProfile(user, {
-
-          displayName: name
-
-        });
-
+        await updateProfile(user, { displayName: name });
 
         await setDoc(doc(db, "users", user.uid), {
-
           uid: user.uid,
-
           fullName: name,
-
           email: user.email,
-
           createdAt: serverTimestamp(),
-
           emailVerified: false,
-
           accountType: "customer"
-
         });
 
-
         await sendEmailVerification(user);
-
       });
-
 
       message(
         "registerMessage",
@@ -1016,96 +851,52 @@
         "success"
       );
 
-
     } catch (error) {
-
       console.error("Registration error:", error);
-
-      message(
-        "registerMessage",
-        firebaseError(error)
-      );
-
+      message("registerMessage", firebaseError(error));
     }
-
   });
 
 
-  // =====================================
-  // CUSTOMER LOGIN
-  // =====================================
+  // LOGIN
 
   forms.login.addEventListener("submit", async event => {
-
     event.preventDefault();
 
-    const button = forms.login.querySelector(
-      'button[type="submit"]'
-    );
-
+    const button = forms.login.querySelector('button[type="submit"]');
     const email = $("loginEmail").value.trim();
-
     const password = $("loginPassword").value;
 
-
     try {
-
       await withButton(button, async () => {
-
         const persistence = $("rememberMe").checked
           ? browserLocalPersistence
           : browserSessionPersistence;
 
-
         await setPersistence(auth, persistence);
 
-
-        await signInWithEmailAndPassword(
-          auth,
-          email,
-          password
-        );
-
+        await signInWithEmailAndPassword(auth, email, password);
       });
 
-
     } catch (error) {
-
       console.error("Login error:", error);
-
-      message(
-        "loginMessage",
-        firebaseError(error)
-      );
-
+      message("loginMessage", firebaseError(error));
     }
-
   });
 
 
-  // =====================================
   // PASSWORD RECOVERY
-  // =====================================
 
   forms.reset.addEventListener("submit", async event => {
-
     event.preventDefault();
 
-    const button = forms.reset.querySelector(
-      'button[type="submit"]'
-    );
-
+    const button = forms.reset.querySelector('button[type="submit"]');
     const email = $("resetEmail").value.trim();
 
-
     try {
-
       await withButton(button, async () => {
-
         await sendPasswordResetEmail(auth, email);
-
       });
-
 
       message(
         "resetMessage",
@@ -1113,186 +904,110 @@
         "success"
       );
 
-
     } catch (error) {
-
       console.error("Password reset error:", error);
-
-      message(
-        "resetMessage",
-        firebaseError(error)
-      );
-
+      message("resetMessage", firebaseError(error));
     }
-
   });
 
 
-  // =====================================
-  // SEND EMAIL VERIFICATION
-  // =====================================
+  // EMAIL VERIFICATION
 
   $("verifyButton").addEventListener("click", async () => {
-
     if (!auth.currentUser) return;
 
     const button = $("verifyButton");
 
     try {
-
       await withButton(button, async () => {
-
         await sendEmailVerification(auth.currentUser);
-
       });
 
       alert("Verification email sent. Check your inbox.");
 
     } catch (error) {
-
       alert(firebaseError(error));
-
     }
-
-  });
-
-
-  // =====================================
-  // REFRESH EMAIL VERIFICATION
-  // =====================================
-
-  $("refreshVerification").addEventListener("click", async () => {
-
-    if (!auth.currentUser) return;
-
-    try {
-
-      await auth.currentUser.reload();
-
-      renderVerification(auth.currentUser);
-
-    } catch (error) {
-
-      alert(firebaseError(error));
-
-    }
-
   });
 
 
   function renderVerification(user) {
-
     $("verificationStatus").textContent =
-      user.emailVerified
-        ? "Email verified"
-        : "Email verification required";
+      user.emailVerified ? "Email verified" : "Email verification required";
 
     $("emailStatus").textContent =
       user.emailVerified
         ? "Your email address has been verified."
         : "Please verify your email address.";
 
-    $("verifyButton").classList.toggle(
-      "hidden",
-      user.emailVerified
-    );
-
+    $("verifyButton").classList.toggle("hidden", user.emailVerified);
   }
 
 
-  // =====================================
-  // CUSTOMER LOGOUT
-  // =====================================
-
-  $("logoutButton").addEventListener("click", async () => {
+  $("refreshVerification").addEventListener("click", async () => {
+    if (!auth.currentUser) return;
 
     try {
-
-      await signOut(auth);
-
+      await auth.currentUser.reload();
+      renderVerification(auth.currentUser);
     } catch (error) {
-
       alert(firebaseError(error));
-
     }
-
   });
 
 
-  // =====================================
+  // LOGOUT
+
+  $("logoutButton").addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      alert(firebaseError(error));
+    }
+  });
+
+
   // AUTHENTICATION STATE
-  // =====================================
 
   onAuthStateChanged(auth, async user => {
 
     if (!user) {
-
       dashboard.classList.add("hidden");
-
       authArea.classList.remove("hidden");
 
-      $("headerLabel").textContent =
-        "Secure account access";
+      $("headerLabel").textContent = "Account access";
 
       showForm("login");
-
       return;
-
     }
 
-
     try {
-
       await user.reload();
 
       const currentUser = auth.currentUser;
 
-      const profileRef = doc(
-        db,
-        "users",
-        currentUser.uid
-      );
-
+      const profileRef = doc(db, "users", currentUser.uid);
       const snapshot = await getDoc(profileRef);
 
       let profile;
 
-
       if (snapshot.exists()) {
-
         profile = snapshot.data();
-
       } else {
-
         profile = {
-
           fullName: currentUser.displayName || "Customer",
-
           email: currentUser.email
-
         };
 
-
         await setDoc(profileRef, {
-
           uid: currentUser.uid,
-
           fullName: profile.fullName,
-
           email: profile.email,
-
           createdAt: serverTimestamp(),
-
           emailVerified: currentUser.emailVerified,
-
           accountType: "customer"
-
         });
-
       }
-
-
-      // DISPLAY CUSTOMER DETAILS
 
       $("customerName").textContent =
         profile.fullName || "Customer";
@@ -1306,34 +1021,23 @@
       $("profileId").textContent =
         currentUser.uid;
 
-
       renderVerification(currentUser);
 
-
-      // SHOW DASHBOARD
-
       authArea.classList.add("hidden");
-
       dashboard.classList.remove("hidden");
 
-      $("headerLabel").textContent =
-        "Customer account";
-
+      $("headerLabel").textContent = "Customer account";
 
     } catch (error) {
-
       console.error("Profile loading error:", error);
 
       authArea.classList.remove("hidden");
-
       dashboard.classList.add("hidden");
 
       alert(
         "Your account is authenticated, but your profile could not load. Check Firestore security rules."
       );
-
     }
-
   });
 
 </script>
