@@ -2,2982 +2,787 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Independent investment brokerage platform concept.">
-<title>SoFi Invest | Brokerage Dashboard</title>
-
-<style>
-/* =========================================
-   01. DESIGN TOKENS
-========================================= */
-
-:root {
-  --primary: #246bfd;
-  --primary-dark: #1455d9;
-  --navy: #102b46;
-  --ink: #172b45;
-  --muted: #78879a;
-  --green: #16865c;
-  --red: #d84b57;
-  --bg: #f7f9fc;
-  --white: #ffffff;
-  --border: #e9edf3;
-  --soft-blue: #edf4ff;
-  --radius: 14px;
-  --shadow: 0 4px 20px rgba(23,43,69,.045);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  min-height: 100vh;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid rgba(36,107,253,.3);
-  outline-offset: 2px;
-}
-
-/* =========================================
-   02. APP SHELL
-========================================= */
-
-.app {
-  min-height: 100vh;
-}
-
-.sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: 245px;
-  background: var(--white);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 26px 17px;
-  z-index: 100;
-  transition: transform .25s ease;
-}
-
-.logo {
-  padding: 4px 13px 32px;
-  font-size: 27px;
-  font-weight: 850;
-  letter-spacing: -1.5px;
-  color: var(--navy);
-}
-
-.logo span {
-  color: var(--primary);
-}
-
-.logo small {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: var(--muted);
-  font-weight: 700;
-  margin-top: 3px;
-}
-
-.nav-label {
-  color: #a1adbb;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  font-weight: 800;
-  padding: 10px 13px;
-}
-
-.nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 12px 13px;
-  border-radius: 9px;
-  font-size: 13px;
-  color: #65758a;
-  font-weight: 600;
-  transition: .2s;
-  cursor: pointer;
-  border: 0;
-  background: transparent;
-  width: 100%;
-  text-align: left;
-}
-
-.nav-link:hover {
-  background: #f5f8fd;
-  color: var(--primary);
-}
-
-.nav-link.active {
-  background: var(--soft-blue);
-  color: var(--primary);
-}
-
-.nav-icon {
-  font-size: 18px;
-  width: 22px;
-  text-align: center;
-}
-
-.sidebar-footer {
-  margin-top: auto;
-  padding: 17px 12px;
-  border-top: 1px solid var(--border);
-}
-
-.profile-mini {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #e8efff;
-  color: var(--primary);
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.profile-name {
-  font-size: 12px;
-  font-weight: 750;
-}
-
-.profile-type {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 4px;
-}
-
-/* =========================================
-   03. MAIN AREA
-========================================= */
-
-.main {
-  margin-left: 245px;
-  min-height: 100vh;
-}
-
-.topbar {
-  height: 72px;
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
-  padding: 0 34px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 80;
-}
-
-.topbar-left,
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-}
-
-.topbar-title {
-  font-size: 15px;
-  font-weight: 750;
-}
-
-.environment {
-  font-size: 9px;
-  font-weight: 800;
-  background: #fff4df;
-  color: #9a6a15;
-  border-radius: 20px;
-  padding: 6px 9px;
-}
-
-.topbar-icon {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 19px;
-}
-
-.menu-toggle {
-  display: none;
-  background: transparent;
-  border: 0;
-  font-size: 23px;
-}
-
-.content {
-  max-width: 1500px;
-  padding: 31px 34px 50px;
-  margin: auto;
-}
-
-.page {
-  display: none;
-  animation: fadeIn .2s ease;
-}
-
-.page.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.page-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 24px;
-}
-
-.page-heading h1 {
-  font-size: 25px;
-  letter-spacing: -.8px;
-}
-
-.page-heading p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 7px;
-}
-
-/* =========================================
-   04. BUTTONS
-========================================= */
-
-.btn {
-  border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 11px 17px;
-  font-size: 12px;
-  font-weight: 750;
-  transition: .2s;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-}
-
-.btn-outline {
-  background: white;
-  border-color: var(--border);
-  color: var(--ink);
-}
-
-.btn-outline:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.btn-danger {
-  background: #fff0f0;
-  color: var(--red);
-  border-color: #f8dddd;
-}
-
-.btn-sm {
-  padding: 7px 11px;
-  font-size: 11px;
-}
-
-.btn:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-/* =========================================
-   05. CARDS AND GRID
-========================================= */
-
-.grid {
-  display: grid;
-  gap: 17px;
-}
-
-.metrics {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: 19px;
-}
-
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 21px;
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-
-.metric-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 650;
-  margin-bottom: 17px;
-}
-
-.metric-icon {
-  background: var(--soft-blue);
-  width: 31px;
-  height: 31px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-}
-
-.metric-value {
-  font-size: clamp(20px, 2.3vw, 27px);
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.metric-foot {
-  margin-top: 10px;
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.positive {
-  color: var(--green) !important;
-}
-
-.negative {
-  color: var(--red) !important;
-}
-
-.panel-grid {
-  grid-template-columns: 1.65fr 1fr;
-  margin-bottom: 18px;
-}
-
-.card-title {
-  font-size: 14px;
-  font-weight: 750;
-}
-
-.card-subtitle {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 5px;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.link-button {
-  color: var(--primary);
-  background: none;
-  border: none;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-/* =========================================
-   06. PORTFOLIO CHART
-========================================= */
-
-.chart-total {
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin-bottom: 7px;
-}
-
-.chart {
-  height: 210px;
-  width: 100%;
-  margin-top: 16px;
-}
-
-.chart svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.chart-gridline {
-  stroke: #eef1f5;
-  stroke-width: 1;
-  stroke-dasharray: 4 5;
-}
-
-.chart-area {
-  fill: url(#areaGradient);
-}
-
-.chart-path {
-  fill: none;
-  stroke: var(--primary);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.periods {
-  display: flex;
-  gap: 7px;
-}
-
-.period-btn {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  padding: 7px 10px;
-  font-size: 10px;
-  font-weight: 700;
-  border-radius: 6px;
-}
-
-.period-btn.active {
-  background: var(--soft-blue);
-  color: var(--primary);
-}
-
-.chart-labels {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 9px;
-  margin-top: 9px;
-}
-
-/* =========================================
-   07. STOCK LISTS
-========================================= */
-
-.stock-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.stock-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 0;
-  border-bottom: 1px solid #f0f2f5;
-}
-
-.stock-row:last-child {
-  border-bottom: 0;
-}
-
-.stock-left {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: 0;
-}
-
-.stock-logo {
-  width: 37px;
-  height: 37px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: #f0f4fb;
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 850;
-  flex-shrink: 0;
-}
-
-.stock-name {
-  font-size: 12px;
-  font-weight: 750;
-}
-
-.stock-symbol {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.stock-right {
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.stock-price {
-  font-size: 12px;
-  font-weight: 750;
-}
-
-.stock-change {
-  font-size: 10px;
-  margin-top: 4px;
-}
-
-/* =========================================
-   08. MARKET STRIP
-========================================= */
-
-.market-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 19px;
-}
-
-.market-item {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 15px;
-}
-
-.market-name {
-  font-size: 10px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.market-value {
-  font-size: 18px;
-  font-weight: 800;
-  margin-top: 9px;
-}
-
-.market-change {
-  font-size: 10px;
-  margin-top: 5px;
-}
-
-/* =========================================
-   09. TABLES
-========================================= */
-
-.table-wrap {
-  overflow-x: auto;
-  width: 100%;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 620px;
-}
-
-th {
-  text-align: left;
-  font-size: 9px;
-  letter-spacing: .7px;
-  color: #95a1af;
-  padding: 12px 11px;
-  border-bottom: 1px solid var(--border);
-}
-
-td {
-  padding: 15px 11px;
-  font-size: 11px;
-  border-bottom: 1px solid #f0f2f5;
-}
-
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.ticker-cell {
-  font-weight: 800;
-}
-
-.badge {
-  display: inline-block;
-  border-radius: 20px;
-  padding: 5px 9px;
-  background: #e8f7ef;
-  color: var(--green);
-  font-size: 9px;
-  font-weight: 800;
-}
-
-.badge.pending {
-  background: #fff5df;
-  color: #a57922;
-}
-
-.badge.cancelled {
-  background: #fceced;
-  color: var(--red);
-}
-
-/* =========================================
-   10. SEARCH AND INPUTS
-========================================= */
-
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 9px;
-  padding: 0 12px;
-  min-width: 220px;
-}
-
-.search-box input {
-  width: 100%;
-  border: 0;
-  outline: none;
-  padding: 11px 0;
-  font-size: 11px;
-  background: transparent;
-}
-
-.form-group {
-  margin-bottom: 16px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 11px;
-  font-weight: 750;
-  margin-bottom: 8px;
-}
-
-.form-control {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px;
-  font-size: 12px;
-  background: white;
-  color: var(--ink);
-}
-
-.form-help {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 6px;
-}
-
-/* =========================================
-   11. TRADE TICKET
-========================================= */
-
-.trade-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 18px;
-}
-
-.trade-tabs {
-  display: flex;
-  background: #f2f5f9;
-  padding: 4px;
-  border-radius: 8px;
-  gap: 4px;
-  margin-bottom: 20px;
-}
-
-.trade-tab {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  padding: 10px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--muted);
-}
-
-.trade-tab.active {
-  background: white;
-  color: var(--primary);
-  box-shadow: 0 2px 5px rgba(0,0,0,.06);
-}
-
-.trade-summary {
-  background: #f7f9fc;
-  border-radius: 10px;
-  padding: 16px;
-  margin: 17px 0;
-}
-
-.summary-line {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  margin: 10px 0;
-  gap: 10px;
-}
-
-.summary-line.total {
-  font-weight: 800;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-/* =========================================
-   12. MODALS AND TOASTS
-========================================= */
-
-.overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(10,24,42,.52);
-  z-index: 300;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.overlay.open {
-  display: flex;
-}
-
-.modal {
-  background: white;
-  width: 100%;
-  max-width: 440px;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 20px 80px rgba(0,0,0,.16);
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 13px;
-}
-
-.modal-header h3 {
-  font-size: 17px;
-}
-
-.close-button {
-  background: transparent;
-  border: 0;
-  font-size: 22px;
-  color: var(--muted);
-}
-
-.modal-description {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-  margin-bottom: 19px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.modal-actions button {
-  flex: 1;
-}
-
-.toast {
-  position: fixed;
-  right: 23px;
-  bottom: 22px;
-  z-index: 500;
-  background: var(--navy);
-  color: white;
-  padding: 14px 19px;
-  border-radius: 9px;
-  font-size: 11px;
-  box-shadow: var(--shadow);
-  display: none;
-  max-width: calc(100vw - 35px);
-}
-
-.toast.show {
-  display: block;
-  animation: fadeIn .2s ease;
-}
-
-/* =========================================
-   13. EMPTY AND FOOTER
-========================================= */
-
-.empty-state {
-  text-align: center;
-  color: var(--muted);
-  padding: 35px 12px;
-  font-size: 12px;
-}
-
-.notice {
-  background: #fff9e9;
-  border: 1px solid #f2e4bc;
-  color: #806222;
-  padding: 13px 15px;
-  border-radius: 9px;
-  font-size: 10px;
-  line-height: 1.7;
-  margin-bottom: 18px;
-}
-
-.footer {
-  padding: 25px 10px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-/* =========================================
-   14. RESPONSIVE
-========================================= */
-
-@media (max-width: 1100px) {
-  .metrics {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .panel-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 760px) {
-  .sidebar {
-    transform: translateX(-100%);
-    box-shadow: 10px 0 35px rgba(0,0,0,.08);
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
-  }
-
-  .main {
-    margin-left: 0;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .topbar {
-    padding: 0 17px;
-    height: 65px;
-  }
-
-  .content {
-    padding: 22px 15px 35px;
-  }
-
-  .page-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .page-heading h1 {
-    font-size: 22px;
-  }
-
-  .trade-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .market-strip {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 450px) {
-  .metrics {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .card {
-    padding: 15px;
-  }
-
-  .metric-value {
-    font-size: 19px;
-  }
-
-  .metric-label {
-    font-size: 9px;
-  }
-
-  .topbar-title {
-    font-size: 12px;
-  }
-
-  .environment {
-    display: none;
-  }
-
-  .periods {
-    gap: 1px;
-  }
-
-  .period-btn {
-    padding: 6px;
-  }
-
-  .search-box {
-    min-width: 100%;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b4e">
+  <title>Invest | Brokerage Account</title>
+
+  <style>
+    :root {
+      --navy: #102b4e;
+      --blue: #0875ed;
+      --light: #f4f7fb;
+      --text: #172b46;
+      --muted: #718096;
+      --border: #e1e7ef;
+      --white: #fff;
+      --green: #13865e;
+      --red: #c03939;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      height: 76px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+    }
+
+    .logo {
+      color: var(--navy);
+      font-size: 27px;
+      font-weight: 850;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--blue); }
+
+    .topbar small { color: var(--muted); }
+
+    .auth-layout {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 50px;
+      align-items: center;
+      max-width: 1160px;
+      margin: auto;
+      padding: 55px 25px;
+    }
+
+    .intro h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      max-width: 580px;
+      margin: 18px 0;
+    }
+
+    .intro h1 span { color: var(--blue); }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 490px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .auth-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 34px;
+      box-shadow: 0 15px 45px rgba(16,43,78,.08);
+    }
+
+    .auth-card h2 { font-size: 27px; margin-bottom: 8px; }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 49px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 13px;
+      outline: none;
+      background: white;
+      color: var(--text);
+    }
+
+    .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(8,117,237,.1);
+    }
+
+    .primary {
+      width: 100%;
+      border: 0;
+      height: 50px;
+      background: var(--blue);
+      color: white;
+      font-weight: 750;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .primary:hover { background: #0562ca; }
+    .primary:disabled { opacity: .6; cursor: wait; }
+
+    .switch {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 22px;
+    }
+
+    .link {
+      color: var(--blue);
+      background: none;
+      border: none;
+      font-weight: 750;
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      margin: -5px 0 18px;
+      font-size: 12px;
+    }
+
+    .message {
+      display: none;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 17px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.show { display: block; }
+    .message.error { color: var(--red); background: #fff0f0; }
+    .message.success { color: var(--green); background: #eaf8f1; }
+
+    .hidden { display: none !important; }
+
+    .dashboard {
+      min-height: calc(100vh - 76px);
+      padding: 45px 7%;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+      font-size: 29px;
+      margin-bottom: 7px;
+    }
+
+    .dashboard-header p { color: var(--muted); }
+
+    .secondary {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 11px 17px;
+      font-weight: 700;
+    }
+
+    .balance-card {
+      background: var(--navy);
+      color: white;
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 600px;
+      margin-bottom: 25px;
+    }
+
+    .balance-card small { color: #c4d4e7; }
+
+    .balance-card h2 {
+      font-size: 38px;
+      margin-top: 14px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .panel h3 { margin-bottom: 14px; }
+
+    .panel p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #eaf8f1;
+      color: var(--green);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .notice {
+      margin-top: 22px;
+      background: #fff8e8;
+      color: #785b1a;
+      padding: 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 850px) {
+      .auth-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .intro { text-align: center; }
+      .intro h1, .intro p { margin-left: auto; margin-right: auto; }
+      .auth-card { width: 100%; max-width: 500px; margin: auto; }
+    }
+
+    @media(max-width: 550px) {
+      .auth-card { padding: 24px 19px; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .dashboard-header { align-items: flex-start; flex-direction: column; }
+      .dashboard { padding: 30px 18px; }
+      .topbar { padding: 0 18px; }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="app">
+<header class="topbar">
+  <div class="logo">Invest<span>.</span></div>
+  <small id="headerLabel">Secure brokerage access</small>
+</header>
 
-<!-- =====================================
-     SIDEBAR
-===================================== -->
+<main>
 
-<aside class="sidebar" id="sidebar">
+  <!-- AUTHENTICATION AREA -->
+  <section id="authArea" class="auth-layout">
 
-  <div class="logo">
-    SoFi<span>.</span>
-    <small>INVEST BROKERAGE</small>
-  </div>
-
-  <div class="nav-label">INVESTING</div>
-
-  <nav class="nav-list" aria-label="Main navigation">
-
-    <button class="nav-link active" data-page="overview">
-      <span class="nav-icon">▦</span> Overview
-    </button>
-
-    <button class="nav-link" data-page="portfolio">
-      <span class="nav-icon">◈</span> My Portfolio
-    </button>
-
-    <button class="nav-link" data-page="explore">
-      <span class="nav-icon">⌕</span> Explore Stocks
-    </button>
-
-    <button class="nav-link" data-page="watchlist">
-      <span class="nav-icon">☆</span> Watchlist
-    </button>
-
-    <button class="nav-link" data-page="trade">
-      <span class="nav-icon">↗</span> Trade
-    </button>
-
-    <div class="nav-label" style="margin-top:16px">
-      ACCOUNT
+    <div class="intro">
+      <div class="eyebrow">INVESTMENT BROKERAGE</div>
+      <h1>Build your future with <span>confidence.</span></h1>
+      <p>
+        Access your investment account, manage your profile
+        and stay connected to your financial journey.
+      </p>
     </div>
 
-    <button class="nav-link" data-page="orders">
-      <span class="nav-icon">⇄</span> Orders & Activity
-    </button>
+    <div class="auth-card">
 
-    <button class="nav-link" data-page="settings">
-      <span class="nav-icon">⚙</span> Settings
-    </button>
+      <!-- LOGIN -->
+      <form id="loginForm">
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to your brokerage account.</p>
 
-  </nav>
+        <div id="loginMessage" class="message" role="alert"></div>
 
-  <div class="sidebar-footer">
-    <div class="profile-mini">
-      <div class="avatar">JD</div>
-      <div>
-        <div class="profile-name">John Doe</div>
-        <div class="profile-type">Demo brokerage account</div>
-      </div>
-    </div>
-  </div>
-
-</aside>
-
-
-<!-- =====================================
-     MAIN CONTENT
-===================================== -->
-
-<main class="main">
-
-  <header class="topbar">
-
-    <div class="topbar-left">
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open menu">☰</button>
-
-      <div class="topbar-title" id="topbarTitle">
-        Investment Overview
-      </div>
-
-      <span class="environment">PAPER TRADING</span>
-    </div>
-
-    <div class="topbar-right">
-      <button class="topbar-icon" id="notificationBtn"
-        aria-label="Notifications">♧</button>
-      <div class="avatar">JD</div>
-    </div>
-
-  </header>
-
-
-  <div class="content">
-
-    <!-- =================================
-         PAGE 1: OVERVIEW
-    ================================== -->
-
-    <section class="page active" id="page-overview">
-
-      <div class="page-heading">
-        <div>
-          <h1>Investment Overview</h1>
-          <p>Track your portfolio and investment activity.</p>
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email"
+                 autocomplete="username" required>
         </div>
 
-        <button class="btn btn-primary"
-          data-navigate="trade">+ Place Trade</button>
-      </div>
-
-      <div class="notice">
-        <strong>Demonstration environment:</strong>
-        All balances, securities, prices and performance figures
-        are simulated. No live market data or real brokerage
-        services are connected.
-      </div>
-
-      <div class="market-strip" id="marketStrip"></div>
-
-      <div class="grid metrics">
-
-        <article class="card">
-          <div class="metric-label">
-            Total Portfolio Value
-            <span class="metric-icon">◈</span>
-          </div>
-          <div class="metric-value" id="portfolioValue">$32,850.00</div>
-          <div class="metric-foot positive">Illustrative account value</div>
-        </article>
-
-        <article class="card">
-          <div class="metric-label">
-            Today's Return
-            <span class="metric-icon">↗</span>
-          </div>
-          <div class="metric-value positive" id="dailyReturn">+$245.00</div>
-          <div class="metric-foot positive">Simulated daily performance</div>
-        </article>
-
-        <article class="card">
-          <div class="metric-label">
-            Buying Power
-            <span class="metric-icon">💵</span>
-          </div>
-          <div class="metric-value" id="buyingPower">$15,400.00</div>
-          <div class="metric-foot">Available demo cash</div>
-        </article>
-
-        <article class="card">
-          <div class="metric-label">
-            Invested Assets
-            <span class="metric-icon">📊</span>
-          </div>
-          <div class="metric-value" id="investedValue">$32,850.00</div>
-          <div class="metric-foot">Current simulated holdings</div>
-        </article>
-
-      </div>
-
-
-      <div class="grid panel-grid">
-
-        <article class="card">
-
-          <div class="card-header">
-            <div>
-              <div class="card-title">Portfolio Performance</div>
-              <div class="card-subtitle">Illustrative historical performance</div>
-            </div>
-
-            <div class="periods" id="chartPeriods">
-              <button class="period-btn active" data-period="1D">1D</button>
-              <button class="period-btn" data-period="1W">1W</button>
-              <button class="period-btn" data-period="1M">1M</button>
-              <button class="period-btn" data-period="1Y">1Y</button>
-              <button class="period-btn" data-period="ALL">ALL</button>
-            </div>
-          </div>
-
-          <div class="chart-total" id="chartTotal">$32,850.00</div>
-          <div class="positive" style="font-size:10px">
-            +8.42% illustrative overall return
-          </div>
-
-          <div class="chart" id="portfolioChart"
-            role="img" aria-label="Illustrative portfolio chart"></div>
-
-          <div class="chart-labels">
-            <span id="chartStart">Start</span>
-            <span>Performance period</span>
-            <span id="chartEnd">Today</span>
-          </div>
-
-        </article>
-
-
-        <article class="card">
-
-          <div class="card-header">
-            <div>
-              <div class="card-title">Top Holdings</div>
-              <div class="card-subtitle">Your largest positions</div>
-            </div>
-
-            <button class="link-button" data-navigate="portfolio">
-              View all →
-            </button>
-          </div>
-
-          <div class="stock-list" id="topHoldings"></div>
-
-        </article>
-
-      </div>
-
-
-      <article class="card">
-
-        <div class="card-header">
-          <div>
-            <div class="card-title">Recent Activity</div>
-            <div class="card-subtitle">Your latest demo orders</div>
-          </div>
-
-          <button class="link-button" data-navigate="orders">
-            View all →
-          </button>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password"
+                 autocomplete="current-password" required>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>SECURITY</th>
-                <th>TYPE</th>
-                <th>QUANTITY</th>
-                <th>PRICE</th>
-                <th>DATE</th>
-                <th>STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="recentOrders"></tbody>
-          </table>
-        </div>
-
-      </article>
-
-    </section>
-
-
-    <!-- =================================
-         PAGE 2: PORTFOLIO
-    ================================== -->
-
-    <section class="page" id="page-portfolio">
-
-      <div class="page-heading">
-        <div>
-          <h1>My Portfolio</h1>
-          <p>Review your simulated investment positions.</p>
-        </div>
-
-        <button class="btn btn-primary" data-navigate="trade">
-          + Buy Securities
+        <button type="button" class="link forgot" id="forgotButton">
+          Forgot password?
         </button>
-      </div>
 
-      <div class="grid metrics">
+        <button class="primary" type="submit">Sign in</button>
 
-        <article class="card">
-          <div class="metric-label">Portfolio Value</div>
-          <div class="metric-value" id="holdingValue">$32,850.00</div>
-        </article>
-
-        <article class="card">
-          <div class="metric-label">Cash Available</div>
-          <div class="metric-value" id="holdingCash">$15,400.00</div>
-        </article>
-
-        <article class="card">
-          <div class="metric-label">Number of Positions</div>
-          <div class="metric-value" id="positionCount">4</div>
-        </article>
-
-        <article class="card">
-          <div class="metric-label">Total Unrealized P/L</div>
-          <div class="metric-value positive" id="holdingProfit">+$2,550.00</div>
-        </article>
-
-      </div>
-
-      <article class="card">
-
-        <div class="card-header">
-          <div>
-            <div class="card-title">Investment Positions</div>
-            <div class="card-subtitle">Shares and simulated market values</div>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ASSET</th>
-                <th>SHARES</th>
-                <th>AVG. COST</th>
-                <th>MARK PRICE</th>
-                <th>MARKET VALUE</th>
-                <th>GAIN / LOSS</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-            <tbody id="portfolioTable"></tbody>
-          </table>
-        </div>
-
-      </article>
-
-    </section>
-
-
-    <!-- =================================
-         PAGE 3: STOCK EXPLORER
-    ================================== -->
-
-    <section class="page" id="page-explore">
-
-      <div class="page-heading">
-        <div>
-          <h1>Explore Investments</h1>
-          <p>Discover stocks and exchange-traded funds.</p>
-        </div>
-      </div>
-
-      <article class="card">
-
-        <div class="card-header">
-          <div class="card-title">Investment Marketplace</div>
-
-          <div class="search-box">
-            <span>⌕</span>
-            <input id="stockSearch"
-              type="search"
-              placeholder="Search symbol or company..."
-              aria-label="Search investments">
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>COMPANY</th>
-                <th>SYMBOL</th>
-                <th>PRICE</th>
-                <th>CHANGE</th>
-                <th>TYPE</th>
-                <th>WATCHLIST</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-            <tbody id="exploreTable"></tbody>
-          </table>
-        </div>
-
-      </article>
-
-    </section>
-
-
-    <!-- =================================
-         PAGE 4: WATCHLIST
-    ================================== -->
-
-    <section class="page" id="page-watchlist">
-
-      <div class="page-heading">
-        <div>
-          <h1>My Watchlist</h1>
-          <p>Follow investments you are interested in.</p>
-        </div>
-
-        <button class="btn btn-outline"
-          data-navigate="explore">Explore Stocks</button>
-      </div>
-
-      <article class="card">
-
-        <div class="card-header">
-          <div class="card-title">Saved Securities</div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>COMPANY</th>
-                <th>SYMBOL</th>
-                <th>PRICE</th>
-                <th>CHANGE</th>
-                <th>TYPE</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-            <tbody id="watchlistTable"></tbody>
-          </table>
-        </div>
-
-      </article>
-
-    </section>
-
-
-    <!-- =================================
-         PAGE 5: TRADE
-    ================================== -->
-
-    <section class="page" id="page-trade">
-
-      <div class="page-heading">
-        <div>
-          <h1>Trade Securities</h1>
-          <p>Preview simulated stock and ETF orders.</p>
-        </div>
-      </div>
-
-      <div class="notice">
-        Paper trading only. Orders are simulated locally and
-        are not sent to an exchange or brokerage.
-      </div>
-
-      <div class="trade-grid">
-
-        <article class="card">
-
-          <div class="card-title" style="margin-bottom:7px">
-            Order Ticket
-          </div>
-
-          <div class="card-subtitle" style="margin-bottom:20px">
-            Create a simulated investment order
-          </div>
-
-          <div class="trade-tabs">
-            <button class="trade-tab active" data-side="buy">
-              BUY
-            </button>
-            <button class="trade-tab" data-side="sell">
-              SELL
-            </button>
-          </div>
-
-          <form id="tradeForm">
-
-            <div class="form-group">
-              <label for="tradeSymbol">Security</label>
-              <select class="form-control" id="tradeSymbol" required>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="orderType">Order Type</label>
-              <select class="form-control" id="orderType">
-                <option value="Market">Market Order (simulated)</option>
-                <option value="Limit">Limit Order (preview only)</option>
-              </select>
-            </div>
-
-            <div class="form-group" id="limitGroup" hidden>
-              <label for="limitPrice">Limit Price (USD)</label>
-              <input class="form-control" id="limitPrice"
-                type="number" min="0.01" step="0.01"
-                placeholder="Enter limit price">
-            </div>
-
-            <div class="form-group">
-              <label for="quantity">Number of Shares</label>
-              <input class="form-control" id="quantity"
-                type="number" min="0.001" step="0.001"
-                placeholder="Enter share quantity" required>
-              <div class="form-help">
-                Fractional shares are supported in this demo.
-              </div>
-            </div>
-
-            <div class="trade-summary">
-
-              <div class="summary-line">
-                <span>Estimated share price</span>
-                <strong id="estimatedPrice">$0.00</strong>
-              </div>
-
-              <div class="summary-line">
-                <span>Estimated quantity</span>
-                <strong id="estimatedQuantity">0</strong>
-              </div>
-
-              <div class="summary-line total">
-                <span>Estimated order value</span>
-                <strong id="estimatedTotal">$0.00</strong>
-              </div>
-
-              <div class="form-help">
-                Estimates exclude fees and do not represent
-                executable market quotes.
-              </div>
-
-            </div>
-
-            <button class="btn btn-primary"
-              type="submit" style="width:100%">
-              Preview Order
-            </button>
-
-          </form>
-
-        </article>
-
-
-        <article class="card">
-
-          <div class="card-title">Trading Information</div>
-
-          <div class="stock-list" style="margin-top:18px">
-
-            <div class="summary-line">
-              <span>Buying Power</span>
-              <strong id="tradeBuyingPower">$15,400.00</strong>
-            </div>
-
-            <div class="summary-line">
-              <span>Currency</span>
-              <strong>USD ($)</strong>
-            </div>
-
-            <div class="summary-line">
-              <span>Account Type</span>
-              <strong>Demo Brokerage</strong>
-            </div>
-
-            <div class="summary-line">
-              <span>Execution</span>
-              <strong>Simulated</strong>
-            </div>
-
-          </div>
-
-          <div class="notice" style="margin-top:20px">
-            Market orders in this demonstration execute
-            immediately against the sample prices. Limit orders
-            are recorded as pending previews and do not execute.
-          </div>
-
-          <button class="btn btn-outline"
-            style="width:100%"
-            data-navigate="orders">
-            View Order Activity
+        <p class="switch">
+          New customer?
+          <button type="button" class="link" id="showRegister">
+            Create account
           </button>
+        </p>
+      </form>
 
-        </article>
+      <!-- REGISTER -->
+      <form id="registerForm" class="hidden">
+        <h2>Create account</h2>
+        <p class="subtitle">Open your customer profile.</p>
 
-      </div>
+        <div id="registerMessage" class="message" role="alert"></div>
 
-    </section>
-
-
-    <!-- =================================
-         PAGE 6: ORDERS
-    ================================== -->
-
-    <section class="page" id="page-orders">
-
-      <div class="page-heading">
-        <div>
-          <h1>Orders & Activity</h1>
-          <p>Track your simulated investment orders.</p>
-        </div>
-      </div>
-
-      <article class="card">
-
-        <div class="card-header">
-          <div class="card-title">Order History</div>
-          <button class="btn btn-outline btn-sm"
-            id="exportOrders">Export CSV</button>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text"
+                 autocomplete="name" minlength="2" required>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ORDER ID</th>
-                <th>SYMBOL</th>
-                <th>SIDE</th>
-                <th>TYPE</th>
-                <th>QUANTITY</th>
-                <th>PRICE</th>
-                <th>STATUS</th>
-                <th>DATE</th>
-              </tr>
-            </thead>
-            <tbody id="ordersTable"></tbody>
-          </table>
+        <div class="field">
+          <label for="registerEmail">Email address</label>
+          <input id="registerEmail" type="email"
+                 autocomplete="email" required>
         </div>
 
-      </article>
-
-    </section>
-
-
-    <!-- =================================
-         PAGE 7: SETTINGS
-    ================================== -->
-
-    <section class="page" id="page-settings">
-
-      <div class="page-heading">
-        <div>
-          <h1>Account Settings</h1>
-          <p>Manage your demonstration profile.</p>
-        </div>
-      </div>
-
-      <article class="card">
-
-        <div class="card-title">Profile Information</div>
-
-        <div style="max-width:500px;margin-top:22px">
-
-          <div class="form-group">
-            <label>Full Name</label>
-            <input class="form-control" value="John Doe" disabled>
-          </div>
-
-          <div class="form-group">
-            <label>Account Email</label>
-            <input class="form-control"
-              value="demo@example.com" disabled>
-          </div>
-
-          <div class="form-group">
-            <label>Account Type</label>
-            <input class="form-control"
-              value="Individual Demo Brokerage" disabled>
-          </div>
-
-          <div class="form-group">
-            <label>Display Currency</label>
-            <input class="form-control" value="USD — US Dollar" disabled>
-          </div>
-
-          <div class="form-group">
-            <label>Environment</label>
-            <input class="form-control"
-              value="Paper Trading / Sample Data" disabled>
-          </div>
-
+        <div class="field">
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" type="password"
+                 autocomplete="new-password" minlength="8" required>
         </div>
 
-      </article>
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password"
+                 autocomplete="new-password" minlength="8" required>
+        </div>
 
-      <article class="card" style="margin-top:18px">
+        <button class="primary" type="submit">Create account</button>
 
-        <div class="card-title">Demo Data Management</div>
+        <p class="switch">
+          Already registered?
+          <button type="button" class="link" id="showLogin">
+            Sign in
+          </button>
+        </p>
+      </form>
 
-        <p class="card-subtitle" style="margin:12px 0 18px">
-          Reset the locally stored sample account and
-          restore the original demonstration portfolio.
+      <!-- PASSWORD RESET -->
+      <form id="resetForm" class="hidden">
+        <h2>Reset password</h2>
+        <p class="subtitle">
+          Enter your email to receive a password reset link.
         </p>
 
-        <button class="btn btn-danger" id="resetDemo">
-          Reset Demonstration Account
+        <div id="resetMessage" class="message" role="alert"></div>
+
+        <div class="field">
+          <label for="resetEmail">Email address</label>
+          <input id="resetEmail" type="email" required>
+        </div>
+
+        <button class="primary" type="submit">
+          Send reset email
         </button>
 
-      </article>
+        <p class="switch">
+          <button type="button" class="link" id="backToLogin">
+            Back to sign in
+          </button>
+        </p>
+      </form>
 
-    </section>
+    </div>
+  </section>
 
+  <!-- PROTECTED CUSTOMER DASHBOARD -->
+  <section id="dashboard" class="dashboard hidden">
 
-    <footer class="footer">
-      <strong>SoFi Invest — Independent Brokerage Concept</strong><br>
-      Not affiliated with, endorsed by, or operated by
-      SoFi Technologies, Inc.<br>
-      All prices, holdings, account balances and returns
-      are fictional demonstration data.<br>
-      No securities are offered, bought or sold through this application.
-      <br><br>
-      © 2026 Independent Project
-    </footer>
+    <div class="dashboard-header">
+      <div>
+        <h1>Welcome, <span id="customerName">Customer</span></h1>
+        <p>Your brokerage account overview.</p>
+      </div>
 
-  </div>
+      <button class="secondary" id="logoutButton">
+        Sign out
+      </button>
+    </div>
+
+    <div class="balance-card">
+      <small>Account status</small>
+      <h2 id="accountStatus">Account active</h2>
+      <small id="verificationStatus">Checking email verification...</small>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="panel">
+        <h3>Customer profile</h3>
+        <p>Name: <strong id="profileName"></strong></p>
+        <p>Email: <strong id="profileEmail"></strong></p>
+        <p>Customer ID: <strong id="profileId"></strong></p>
+        <span class="status">Authenticated account</span>
+      </div>
+
+      <div class="panel">
+        <h3>Email verification</h3>
+        <p id="emailStatus">
+          Your email verification status will appear here.
+        </p>
+        <button id="verifyButton" class="secondary" style="margin-top:15px">
+          Send verification email
+        </button>
+      </div>
+    </div>
+
+    <div class="notice">
+      Your customer account is connected to Firebase. Investment
+      balances, trades, deposits and withdrawals are not enabled
+      until the regulated brokerage services and secure transaction
+      backend are integrated.
+    </div>
+
+  </section>
 
 </main>
-</div>
 
-
-<!-- =====================================
-     ORDER CONFIRMATION MODAL
-===================================== -->
-
-<div class="overlay" id="orderModal" role="dialog"
-  aria-modal="true" aria-labelledby="modalTitle">
-
-  <div class="modal">
-
-    <div class="modal-header">
-      <h3 id="modalTitle">Review Order</h3>
-      <button class="close-button" id="closeModal"
-        aria-label="Close">×</button>
-    </div>
-
-    <p class="modal-description" id="modalDescription">
-      Review your simulated order.
-    </p>
-
-    <div class="trade-summary" id="modalSummary"></div>
-
-    <div class="modal-actions">
-      <button class="btn btn-outline" id="cancelOrder">
-        Cancel
-      </button>
-      <button class="btn btn-primary" id="confirmOrder">
-        Confirm Demo Order
-      </button>
-    </div>
-
-  </div>
-
-</div>
-
-
-<div class="toast" id="toast" role="status"
-  aria-live="polite"></div>
-
-
-<!-- =====================================
-     JAVASCRIPT APPLICATION
-===================================== -->
-
-<script>
-"use strict";
-
-/* =========================================
-   01. CONFIGURATION
-========================================= */
-
-const CONFIG = Object.freeze({
-  currency: "USD",
-  locale: "en-US",
-  storageKey: "sofi_brokerage_demo_v1"
-});
-
-const formatMoney = value => new Intl.NumberFormat(
-  CONFIG.locale,
-  {
-    style: "currency",
-    currency: CONFIG.currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }
-).format(value);
-
-const formatNumber = value => new Intl.NumberFormat(
-  CONFIG.locale,
-  {
-    maximumFractionDigits: 3
-  }
-).format(value);
-
-
-/* =========================================
-   02. INITIAL SAMPLE DATA
-========================================= */
-
-const INITIAL_STOCKS = [
-  { symbol:"AAPL", name:"Apple Inc.", price:212.50,
-    change:1.42, type:"Stock", logo:"A" },
-
-  { symbol:"NVDA", name:"NVIDIA Corporation", price:145.20,
-    change:2.85, type:"Stock", logo:"N" },
-
-  { symbol:"MSFT", name:"Microsoft Corporation", price:425.70,
-    change:0.83, type:"Stock", logo:"M" },
-
-  { symbol:"TSLA", name:"Tesla Inc.", price:325.40,
-    change:-1.25, type:"Stock", logo:"T" },
-
-  { symbol:"AMZN", name:"Amazon.com Inc.", price:218.30,
-    change:1.15, type:"Stock", logo:"A" },
-
-  { symbol:"GOOGL", name:"Alphabet Inc.", price:178.90,
-    change:0.68, type:"Stock", logo:"G" },
-
-  { symbol:"META", name:"Meta Platforms", price:625.20,
-    change:1.91, type:"Stock", logo:"M" },
-
-  { symbol:"VOO", name:"Vanguard S&P 500 ETF", price:550.40,
-    change:0.52, type:"ETF", logo:"V" },
-
-  { symbol:"QQQ", name:"Invesco QQQ ETF", price:525.80,
-    change:0.74, type:"ETF", logo:"Q" },
-
-  { symbol:"SPY", name:"SPDR S&P 500 ETF", price:605.10,
-    change:0.48, type:"ETF", logo:"S" }
-];
-
-const INITIAL_POSITIONS = [
-  { symbol:"AAPL", shares:40, avgCost:200 },
-  { symbol:"NVDA", shares:60, avgCost:135 },
-  { symbol:"MSFT", shares:20, avgCost:400 },
-  { symbol:"TSLA", shares:20, avgCost:315 }
-];
-
-const INITIAL_CASH = 15400;
-
-const INITIAL_WATCHLIST = [
-  "AMZN", "GOOGL", "VOO", "QQQ"
-];
-
-const INITIAL_ORDERS = [];
-
-
-/* =========================================
-   03. STATE
-========================================= */
-
-function createInitialState() {
-  return {
-    cash: INITIAL_CASH,
-    stocks: INITIAL_STOCKS.map(stock => ({...stock})),
-    positions: INITIAL_POSITIONS.map(position => ({...position})),
-    watchlist: [...INITIAL_WATCHLIST],
-    orders: [...INITIAL_ORDERS]
-  };
-}
-
-function loadState() {
-  try {
-    const saved = localStorage.getItem(CONFIG.storageKey);
-
-    if (!saved) return createInitialState();
-
-    const parsed = JSON.parse(saved);
-
-    if (
-      !parsed ||
-      !Number.isFinite(parsed.cash) ||
-      !Array.isArray(parsed.stocks) ||
-      !Array.isArray(parsed.positions) ||
-      !Array.isArray(parsed.watchlist) ||
-      !Array.isArray(parsed.orders)
-    ) {
-      return createInitialState();
-    }
-
-    const initial = createInitialState();
-
-    return {
-      ...initial,
-      ...parsed,
-      stocks: initial.stocks,
-      positions: parsed.positions,
-      orders: parsed.orders,
-      watchlist: parsed.watchlist
-    };
-
-  } catch {
-    return createInitialState();
-  }
-}
-
-let state = loadState();
-
-let tradeSide = "buy";
-let pendingOrder = null;
-let toastTimer = null;
-
-
-/* =========================================
-   04. STORAGE
-========================================= */
-
-function saveState() {
-  try {
-    localStorage.setItem(
-      CONFIG.storageKey,
-      JSON.stringify(state)
-    );
-  } catch {
-    showToast("Local storage unavailable. Changes may not persist.");
-  }
-}
-
-
-/* =========================================
-   05. DATA HELPERS
-========================================= */
-
-function getStock(symbol) {
-  return state.stocks.find(
-    stock => stock.symbol === symbol
-  );
-}
-
-function getPosition(symbol) {
-  return state.positions.find(
-    position => position.symbol === symbol
-  );
-}
-
-function getMarketValue(position) {
-  const stock = getStock(position.symbol);
-
-  return stock ? stock.price * position.shares : 0;
-}
-
-function getPositionCost(position) {
-  return position.avgCost * position.shares;
-}
-
-function getPortfolioValue() {
-  return state.positions.reduce(
-    (total, position) => total + getMarketValue(position),
-    0
-  );
-}
-
-function getInvestedCost() {
-  return state.positions.reduce(
-    (total, position) => total + getPositionCost(position),
-    0
-  );
-}
-
-function getUnrealizedProfit() {
-  return getPortfolioValue() - getInvestedCost();
-}
-
-function getChangeClass(value) {
-  return value >= 0 ? "positive" : "negative";
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
-}
-
-
-/* =========================================
-   06. NOTIFICATIONS
-========================================= */
-
-function showToast(message) {
-  const toast = document.getElementById("toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 3500);
-}
-
-
-/* =========================================
-   07. NAVIGATION
-========================================= */
-
-const pageTitles = {
-  overview: "Investment Overview",
-  portfolio: "My Portfolio",
-  explore: "Explore Investments",
-  watchlist: "My Watchlist",
-  trade: "Trade Securities",
-  orders: "Orders & Activity",
-  settings: "Account Settings"
-};
-
-function navigateTo(page) {
-  const target = document.getElementById("page-" + page);
-
-  if (!target) return;
-
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.remove("active");
-  });
-
-  target.classList.add("active");
-
-  document.querySelectorAll(".nav-link").forEach(link => {
-    link.classList.toggle(
-      "active",
-      link.dataset.page === page
-    );
-  });
-
-  document.getElementById("topbarTitle").textContent =
-    pageTitles[page] || "Investment Dashboard";
-
-  document.getElementById("sidebar").classList.remove("open");
-
-  window.scrollTo({top: 0, behavior: "smooth"});
-
-  renderAll();
-}
-
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    navigateTo(button.dataset.page);
-  });
-});
-
-document.querySelectorAll("[data-navigate]").forEach(button => {
-  button.addEventListener("click", () => {
-    navigateTo(button.dataset.navigate);
-  });
-});
-
-document.getElementById("menuToggle").addEventListener(
-  "click",
-  () => {
-    document.getElementById("sidebar").classList.toggle("open");
-  }
-);
-
-
-/* =========================================
-   08. MARKET OVERVIEW
-========================================= */
-
-function renderMarketStrip() {
-  const markets = [
-    {name:"S&P 500", value:"5,842.47", change:"+0.52%"},
-    {name:"NASDAQ", value:"18,745.21", change:"+0.78%"},
-    {name:"DOW JONES", value:"42,215.80", change:"-0.18%"}
-  ];
-
-  document.getElementById("marketStrip").innerHTML =
-    markets.map(market => `
-      <div class="market-item">
-        <div class="market-name">${market.name}</div>
-        <div class="market-value">${market.value}</div>
-        <div class="market-change ${market.change.startsWith("+") ? "positive" : "negative"}">
-          ${market.change} <span style="color:#9aa5b3">Demo figure</span>
-        </div>
-      </div>
-    `).join("");
-}
-
-
-/* =========================================
-   09. PORTFOLIO METRICS
-========================================= */
-
-function renderMetrics() {
-  const value = getPortfolioValue();
-  const profit = getUnrealizedProfit();
-
-  const metrics = {
-    portfolioValue: value,
-    investedValue: value,
-    buyingPower: state.cash,
-    holdingValue: value,
-    holdingCash: state.cash,
-    holdingProfit: profit
+<footer class="footer">
+  Independent brokerage website project.
+  Not affiliated with SoFi or a licensed financial institution.
+</footer>
+
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    sendEmailVerification,
+    updateProfile,
+    onAuthStateChanged,
+    signOut,
+    setPersistence,
+    browserLocalPersistence,
+    browserSessionPersistence
+  } from
+    "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc,
+    serverTimestamp
+  } from
+    "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+  // REPLACE THESE VALUES WITH YOUR FIREBASE WEB APP CONFIG.
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
   };
 
-  Object.entries(metrics).forEach(([id, number]) => {
-    const element = document.getElementById(id);
-
-    if (element) {
-      element.textContent = formatMoney(number);
-
-      if (id === "holdingProfit") {
-        element.className =
-          "metric-value " + getChangeClass(number);
-      }
-    }
-  });
-
-  const positionCount = state.positions.filter(
-    position => position.shares > 0
-  ).length;
-
-  document.getElementById("positionCount").textContent =
-    positionCount;
-
-  const dailyReturn = profit * 0.095;
-
-  const dailyElement = document.getElementById("dailyReturn");
-
-  dailyElement.textContent =
-    (dailyReturn >= 0 ? "+" : "-") +
-    formatMoney(Math.abs(dailyReturn));
-
-  dailyElement.className =
-    "metric-value " + getChangeClass(dailyReturn);
-}
-
-
-/* =========================================
-   10. HOLDINGS RENDERER
-========================================= */
-
-function renderTopHoldings() {
-  const positions = state.positions
-    .filter(position => position.shares > 0)
-    .sort((a,b) => getMarketValue(b) - getMarketValue(a))
-    .slice(0,5);
-
-  const container = document.getElementById("topHoldings");
-
-  if (!positions.length) {
-    container.innerHTML =
-      '<div class="empty-state">No holdings yet. Explore investments to get started.</div>';
-    return;
-  }
-
-  container.innerHTML = positions.map(position => {
-    const stock = getStock(position.symbol);
-    const value = getMarketValue(position);
-
-    return `
-      <div class="stock-row">
-        <div class="stock-left">
-          <div class="stock-logo">${stock.logo}</div>
-          <div>
-            <div class="stock-name">${stock.symbol}</div>
-            <div class="stock-symbol">${formatNumber(position.shares)} shares</div>
-          </div>
-        </div>
-        <div class="stock-right">
-          <div class="stock-price">${formatMoney(value)}</div>
-          <div class="stock-change ${getChangeClass(stock.change)}">
-            ${stock.change > 0 ? "+" : ""}${stock.change.toFixed(2)}%
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-
-function renderPortfolioTable() {
-  const container = document.getElementById("portfolioTable");
-
-  const positions = state.positions.filter(
-    position => position.shares > 0
-  );
-
-  if (!positions.length) {
-    container.innerHTML =
-      '<tr><td colspan="7"><div class="empty-state">No investment positions.</div></td></tr>';
-    return;
-  }
-
-  container.innerHTML = positions.map(position => {
-    const stock = getStock(position.symbol);
-    const value = getMarketValue(position);
-    const cost = getPositionCost(position);
-    const profit = value - cost;
-    const percent = cost > 0 ? profit / cost * 100 : 0;
-
-    return `
-      <tr>
-        <td>
-          <div class="stock-left">
-            <div class="stock-logo">${stock.logo}</div>
-            <div>
-              <div class="stock-name">${stock.name}</div>
-              <div class="stock-symbol">${stock.symbol}</div>
-            </div>
-          </div>
-        </td>
-        <td>${formatNumber(position.shares)}</td>
-        <td>${formatMoney(position.avgCost)}</td>
-        <td>${formatMoney(stock.price)}</td>
-        <td><strong>${formatMoney(value)}</strong></td>
-        <td class="${getChangeClass(profit)}">
-          ${profit >= 0 ? "+" : ""}${formatMoney(profit)}
-          <br><small>${percent.toFixed(2)}%</small>
-        </td>
-        <td>
-          <button class="btn btn-outline btn-sm"
-            data-sell="${stock.symbol}">Sell</button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-
-/* =========================================
-   11. STOCK EXPLORER
-========================================= */
-
-function renderExploreTable(search = "") {
-  const term = search.trim().toLowerCase();
-
-  const stocks = state.stocks.filter(stock =>
-    stock.name.toLowerCase().includes(term) ||
-    stock.symbol.toLowerCase().includes(term)
-  );
-
-  const container = document.getElementById("exploreTable");
-
-  if (!stocks.length) {
-    container.innerHTML =
-      '<tr><td colspan="7"><div class="empty-state">No matching securities found.</div></td></tr>';
-    return;
-  }
-
-  container.innerHTML = stocks.map(stock => {
-    const watching = state.watchlist.includes(stock.symbol);
-
-    return `
-      <tr>
-        <td>
-          <div class="stock-left">
-            <div class="stock-logo">${stock.logo}</div>
-            <div class="stock-name">${stock.name}</div>
-          </div>
-        </td>
-        <td class="ticker-cell">${stock.symbol}</td>
-        <td>${formatMoney(stock.price)}</td>
-        <td class="${getChangeClass(stock.change)}">
-          ${stock.change > 0 ? "+" : ""}${stock.change.toFixed(2)}%
-        </td>
-        <td>${stock.type}</td>
-        <td>
-          <button class="btn btn-outline btn-sm"
-            data-watch="${stock.symbol}">
-            ${watching ? "★ Saved" : "☆ Add"}
-          </button>
-        </td>
-        <td>
-          <button class="btn btn-primary btn-sm"
-            data-buy="${stock.symbol}">Buy</button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-
-function renderWatchlist() {
-  const container = document.getElementById("watchlistTable");
-
-  const stocks = state.watchlist
-    .map(getStock)
-    .filter(Boolean);
-
-  if (!stocks.length) {
-    container.innerHTML =
-      '<tr><td colspan="6"><div class="empty-state">Your watchlist is empty. Add securities from Explore Stocks.</div></td></tr>';
-    return;
-  }
-
-  container.innerHTML = stocks.map(stock => `
-    <tr>
-      <td>${stock.name}</td>
-      <td class="ticker-cell">${stock.symbol}</td>
-      <td>${formatMoney(stock.price)}</td>
-      <td class="${getChangeClass(stock.change)}">
-        ${stock.change > 0 ? "+" : ""}${stock.change.toFixed(2)}%
-      </td>
-      <td>${stock.type}</td>
-      <td>
-        <button class="btn btn-outline btn-sm"
-          data-remove-watch="${stock.symbol}">
-          Remove
-        </button>
-      </td>
-    </tr>
-  `).join("");
-}
-
-
-/* =========================================
-   12. WATCHLIST ACTIONS
-========================================= */
-
-function toggleWatchlist(symbol) {
-  if (!getStock(symbol)) return;
-
-  if (state.watchlist.includes(symbol)) {
-    state.watchlist = state.watchlist.filter(
-      item => item !== symbol
-    );
-
-    showToast(symbol + " removed from watchlist.");
-  } else {
-    state.watchlist.push(symbol);
-
-    showToast(symbol + " added to watchlist.");
-  }
-
-  saveState();
-  renderAll();
-}
-
-
-/* =========================================
-   13. CHART GENERATOR
-========================================= */
-
-const chartData = {
-  "1D": [40,44,41,50,46,54,52,63,59,68,65,75,72,80],
-  "1W": [30,35,34,40,38,48,45,53,50,60,57,69,67,76],
-  "1M": [20,24,22,30,28,37,35,43,41,52,49,61,58,72],
-  "1Y": [15,18,20,19,25,29,27,35,39,37,46,52,58,75],
-  "ALL": [10,13,17,15,22,20,28,32,29,40,48,46,62,80]
-};
-
-function renderChart(period = "1D") {
-  const values = chartData[period] || chartData["1D"];
-
-  const width = 700;
-  const height = 200;
-  const padding = 8;
-
-  const min = Math.min(...values) - 8;
-  const max = Math.max(...values) + 8;
-
-  const points = values.map((value,index) => {
-    const x = index / (values.length - 1) * width;
-    const y = height - padding -
-      ((value - min) / (max - min)) * (height - padding * 2);
-
-    return [x,y];
-  });
-
-  const path = points.map((point,index) =>
-    `${index === 0 ? "M" : "L"} ${point[0]} ${point[1]}`
-  ).join(" ");
-
-  const area = path +
-    ` L ${width} ${height} L 0 ${height} Z`;
-
-  const grid = [45,95,145].map(y =>
-    `<line x1="0" y1="${y}" x2="${width}" y2="${y}" class="chart-gridline"/>`
-  ).join("");
-
-  document.getElementById("portfolioChart").innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}"
-      preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#246bfd" stop-opacity=".22"/>
-          <stop offset="100%" stop-color="#246bfd" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      ${grid}
-      <path d="${area}" class="chart-area"/>
-      <path d="${path}" class="chart-path"/>
-    </svg>
-  `;
-}
-
-document.querySelectorAll(".period-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".period-btn").forEach(item =>
-      item.classList.remove("active")
-    );
-
-    button.classList.add("active");
-
-    renderChart(button.dataset.period);
-  });
-});
-
-
-/* =========================================
-   14. TRADE FORM
-========================================= */
-
-function renderTradeOptions() {
-  const select = document.getElementById("tradeSymbol");
-  const current = select.value;
-
-  select.innerHTML = state.stocks.map(stock => `
-    <option value="${stock.symbol}">
-      ${stock.symbol} — ${stock.name}
-    </option>
-  `).join("");
-
-  if (current && getStock(current)) {
-    select.value = current;
-  }
-
-  updateTradeEstimate();
-}
-
-function setTradeSide(side) {
-  tradeSide = side;
-
-  document.querySelectorAll(".trade-tab").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.side === side
-    );
-  });
-
-  updateTradeEstimate();
-}
-
-document.querySelectorAll(".trade-tab").forEach(button => {
-  button.addEventListener("click", () => {
-    setTradeSide(button.dataset.side);
-  });
-});
-
-document.getElementById("tradeSymbol").addEventListener(
-  "change",
-  updateTradeEstimate
-);
-
-document.getElementById("quantity").addEventListener(
-  "input",
-  updateTradeEstimate
-);
-
-document.getElementById("orderType").addEventListener(
-  "change",
-  event => {
-    document.getElementById("limitGroup").hidden =
-      event.target.value !== "Limit";
-
-    updateTradeEstimate();
-  }
-);
-
-document.getElementById("limitPrice").addEventListener(
-  "input",
-  updateTradeEstimate
-);
-
-function getOrderPrice() {
-  const symbol = document.getElementById("tradeSymbol").value;
-  const stock = getStock(symbol);
-
-  if (!stock) return 0;
-
-  const type = document.getElementById("orderType").value;
-
-  if (type === "Limit") {
-    return Number(document.getElementById("limitPrice").value) || 0;
-  }
-
-  return stock.price;
-}
-
-function updateTradeEstimate() {
-  const symbol = document.getElementById("tradeSymbol").value;
-  const stock = getStock(symbol);
-
-  const quantity = Number(
-    document.getElementById("quantity").value
-  ) || 0;
-
-  const price = getOrderPrice();
-  const total = quantity * price;
-
-  document.getElementById("estimatedPrice").textContent =
-    formatMoney(price);
-
-  document.getElementById("estimatedQuantity").textContent =
-    formatNumber(quantity);
-
-  document.getElementById("estimatedTotal").textContent =
-    formatMoney(total);
-
-  document.getElementById("tradeBuyingPower").textContent =
-    formatMoney(state.cash);
-}
-
-
-/* =========================================
-   15. ORDER VALIDATION
-========================================= */
-
-function validateOrder(order) {
-  const stock = getStock(order.symbol);
-
-  if (!stock) {
-    return "Please select a valid security.";
-  }
-
-  if (!Number.isFinite(order.quantity) ||
-      order.quantity <= 0 ||
-      order.quantity > 1000000) {
-    return "Enter a valid share quantity.";
-  }
-
-  if (!Number.isFinite(order.price) || order.price <= 0) {
-    return "Enter a valid order price.";
-  }
-
-  if (order.side === "buy" &&
-      order.type === "Market" &&
-      order.quantity * order.price > state.cash) {
-    return "Insufficient demo buying power.";
-  }
-
-  if (order.side === "sell") {
-    const position = getPosition(order.symbol);
-
-    if (!position || position.shares < order.quantity) {
-      return "You do not own enough shares to sell.";
-    }
-  }
-
-  return null;
-}
-
-
-/* =========================================
-   16. ORDER PREVIEW
-========================================= */
-
-document.getElementById("tradeForm").addEventListener(
-  "submit",
-  event => {
-    event.preventDefault();
-
-    const symbol = document.getElementById("tradeSymbol").value;
-    const quantity = Number(
-      document.getElementById("quantity").value
-    );
-
-    const type = document.getElementById("orderType").value;
-
-    const stock = getStock(symbol);
-
-    const price = getOrderPrice();
-
-    const order = {
-      symbol,
-      quantity,
-      price,
-      type,
-      side: tradeSide
-    };
-
-    const error = validateOrder(order);
-
-    if (error) {
-      showToast(error);
-      return;
-    }
-
-    if (type === "Limit" &&
-        tradeSide === "buy" &&
-        quantity * price > state.cash) {
-      showToast("Limit order exceeds demo buying power.");
-      return;
-    }
-
-    if (type === "Limit" && tradeSide === "sell") {
-      const position = getPosition(symbol);
-
-      if (!position || position.shares < quantity) {
-        showToast("Insufficient shares for this limit order.");
-        return;
-      }
-    }
-
-    pendingOrder = order;
-
-    document.getElementById("modalTitle").textContent =
-      "Review " + tradeSide.toUpperCase() + " Order";
-
-    document.getElementById("modalDescription").textContent =
-      "Review your order details before confirming this simulated transaction.";
-
-    document.getElementById("modalSummary").innerHTML = `
-      <div class="summary-line">
-        <span>Security</span>
-        <strong>${stock.name} (${stock.symbol})</strong>
-      </div>
-      <div class="summary-line">
-        <span>Order Side</span>
-        <strong>${tradeSide.toUpperCase()}</strong>
-      </div>
-      <div class="summary-line">
-        <span>Order Type</span>
-        <strong>${type}</strong>
-      </div>
-      <div class="summary-line">
-        <span>Quantity</span>
-        <strong>${formatNumber(quantity)} shares</strong>
-      </div>
-      <div class="summary-line">
-        <span>Estimated Price</span>
-        <strong>${formatMoney(price)}</strong>
-      </div>
-      <div class="summary-line total">
-        <span>Estimated Value</span>
-        <strong>${formatMoney(quantity * price)}</strong>
-      </div>
-    `;
-
-    document.getElementById("confirmOrder").textContent =
-      type === "Limit" ? "Submit Demo Preview" : "Confirm Demo Order";
-
-    document.getElementById("orderModal").classList.add("open");
-  }
-);
-
-
-/* =========================================
-   17. ORDER EXECUTION ENGINE
-========================================= */
-
-function executeOrder(order) {
-  const error = validateOrder(order);
-
-  if (error) {
-    showToast(error);
-    return false;
-  }
-
-  const total = order.quantity * order.price;
-
-  // Limit orders remain pending in this prototype.
-  if (order.type === "Limit") {
-    const pending = {
-      ...order,
-      id: "DEMO-" + Date.now(),
-      status: "Pending",
-      date: new Date().toISOString()
-    };
-
-    state.orders.unshift(pending);
-
-    saveState();
-
-    showToast("Limit order saved as a demo pending preview.");
-
-    return true;
-  }
-
-  if (order.side === "buy") {
-    state.cash -= total;
-
-    let position = getPosition(order.symbol);
-
-    if (position) {
-      const oldCost = position.shares * position.avgCost;
-      const newCost = oldCost + total;
-      const newShares = position.shares + order.quantity;
-
-      position.shares = newShares;
-      position.avgCost = newCost / newShares;
-
-    } else {
-      state.positions.push({
-        symbol: order.symbol,
-        shares: order.quantity,
-        avgCost: order.price
-      });
-    }
-
-  } else {
-    const position = getPosition(order.symbol);
-
-    state.cash += total;
-    position.shares -= order.quantity;
-
-    if (position.shares < 0.0000001) {
-      state.positions = state.positions.filter(
-        item => item.symbol !== order.symbol
-      );
-    }
-  }
-
-  state.orders.unshift({
-    ...order,
-    id: "DEMO-" + Date.now(),
-    status: "Filled",
-    date: new Date().toISOString()
-  });
-
-  saveState();
-
-  renderAll();
-
-  showToast("Simulated order completed successfully.");
-
-  return true;
-}
-
-
-/* =========================================
-   18. MODAL CONTROLS
-========================================= */
-
-function closeOrderModal() {
-  document.getElementById("orderModal").classList.remove("open");
-  pendingOrder = null;
-}
-
-document.getElementById("closeModal").addEventListener(
-  "click", closeOrderModal
-);
-
-document.getElementById("cancelOrder").addEventListener(
-  "click", closeOrderModal
-);
-
-document.getElementById("orderModal").addEventListener(
-  "click",
-  event => {
-    if (event.target.id === "orderModal") {
-      closeOrderModal();
-    }
-  }
-);
-
-document.getElementById("confirmOrder").addEventListener(
-  "click",
-  () => {
-    if (!pendingOrder) return;
-
-    const order = {...pendingOrder};
-
-    // Revalidate against current account state.
-    const error = validateOrder(order);
-
-    if (error) {
-      showToast(error);
-      closeOrderModal();
-      return;
-    }
-
-    closeOrderModal();
-    executeOrder(order);
-  }
-);
-
-
-/* =========================================
-   19. TABLE ACTION DELEGATION
-========================================= */
-
-document.addEventListener("click", event => {
-  const target = event.target;
-
-  const watch = target.closest("[data-watch]");
-  const removeWatch = target.closest("[data-remove-watch]");
-  const buy = target.closest("[data-buy]");
-  const sell = target.closest("[data-sell]");
-
-  if (watch) {
-    toggleWatchlist(watch.dataset.watch);
-  }
-
-  if (removeWatch) {
-    toggleWatchlist(removeWatch.dataset.removeWatch);
-  }
-
-  if (buy) {
-    navigateTo("trade");
-
-    document.getElementById("tradeSymbol").value =
-      buy.dataset.buy;
-
-    setTradeSide("buy");
-    updateTradeEstimate();
-  }
-
-  if (sell) {
-    navigateTo("trade");
-
-    document.getElementById("tradeSymbol").value =
-      sell.dataset.sell;
-
-    setTradeSide("sell");
-    updateTradeEstimate();
-  }
-});
-
-
-/* =========================================
-   20. RECENT ORDERS
-========================================= */
-
-function renderOrders() {
-  const recent = state.orders.slice(0,5);
-
-  const recentBody = document.getElementById("recentOrders");
-  const fullBody = document.getElementById("ordersTable");
-
-  if (!recent.length) {
-    recentBody.innerHTML =
-      '<tr><td colspan="6"><div class="empty-state">No demo orders yet.</div></td></tr>';
-  } else {
-    recentBody.innerHTML = recent.map(order => `
-      <tr>
-        <td class="ticker-cell">${order.symbol}</td>
-        <td>${order.side.toUpperCase()}</td>
-        <td>${formatNumber(order.quantity)}</td>
-        <td>${formatMoney(order.price)}</td>
-        <td>${new Date(order.date).toLocaleDateString()}</td>
-        <td><span class="badge ${order.status === "Pending" ? "pending" : ""}">
-          ${order.status}
-        </span></td>
-      </tr>
-    `).join("");
-  }
-
-  if (!state.orders.length) {
-    fullBody.innerHTML =
-      '<tr><td colspan="8"><div class="empty-state">No order history available. Place a simulated order to begin.</div></td></tr>';
-  } else {
-    fullBody.innerHTML = state.orders.map(order => `
-      <tr>
-        <td>${order.id}</td>
-        <td class="ticker-cell">${order.symbol}</td>
-        <td>${order.side.toUpperCase()}</td>
-        <td>${order.type}</td>
-        <td>${formatNumber(order.quantity)}</td>
-        <td>${formatMoney(order.price)}</td>
-        <td>
-          <span class="badge ${order.status === "Pending" ? "pending" : ""}">
-            ${order.status}
-          </span>
-        </td>
-        <td>${new Date(order.date).toLocaleString()}</td>
-      </tr>
-    `).join("");
-  }
-}
-
-
-/* =========================================
-   21. SEARCH
-========================================= */
-
-document.getElementById("stockSearch").addEventListener(
-  "input",
-  event => {
-    renderExploreTable(event.target.value);
-  }
-);
-
-
-/* =========================================
-   22. CSV EXPORT
-========================================= */
-
-document.getElementById("exportOrders").addEventListener(
-  "click",
-  () => {
-    if (!state.orders.length) {
-      showToast("There are no orders to export.");
-      return;
-    }
-
-    const headers = [
-      "Order ID",
-      "Symbol",
-      "Side",
-      "Type",
-      "Quantity",
-      "Price",
-      "Status",
-      "Date"
-    ];
-
-    const rows = state.orders.map(order => [
-      order.id,
-      order.symbol,
-      order.side,
-      order.type,
-      order.quantity,
-      order.price,
-      order.status,
-      order.date
-    ]);
-
-    const escapeCSV = value =>
-      '"' + String(value).replace(/"/g, '""') + '"';
-
-    const csv = [headers, ...rows]
-      .map(row => row.map(escapeCSV).join(","))
-      .join("\n");
-
-    const blob = new Blob([csv], {
-      type: "text/csv;charset=utf-8;"
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const $ = id => document.getElementById(id);
+
+  const authArea = $("authArea");
+  const dashboard = $("dashboard");
+
+  const forms = {
+    login: $("loginForm"),
+    register: $("registerForm"),
+    reset: $("resetForm")
+  };
+
+  function showForm(name) {
+    Object.entries(forms).forEach(([key, form]) => {
+      form.classList.toggle("hidden", key !== name);
     });
 
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-
-    anchor.href = url;
-    anchor.download = "demo-brokerage-orders.csv";
-    anchor.click();
-
-    URL.revokeObjectURL(url);
-
-    showToast("Demo order CSV exported.");
+    document.querySelectorAll(".message").forEach(el => {
+      el.className = "message";
+      el.textContent = "";
+    });
   }
-);
 
-
-/* =========================================
-   23. RESET DEMO
-========================================= */
-
-document.getElementById("resetDemo").addEventListener(
-  "click",
-  () => {
-    const confirmed = window.confirm(
-      "Reset all local demo holdings, cash and order history?"
-    );
-
-    if (!confirmed) return;
-
-    state = createInitialState();
-
-    saveState();
-    renderAll();
-
-    showToast("Demo account has been reset.");
+  function message(id, text, type = "error") {
+    const el = $(id);
+    el.textContent = text;
+    el.className = `message show ${type}`;
   }
-);
 
+  function firebaseError(error) {
+    const errors = {
+      "auth/email-already-in-use": "This email already has an account.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Choose a stronger password.",
+      "auth/invalid-credential": "Email or password is incorrect.",
+      "auth/user-disabled": "This account has been disabled.",
+      "auth/too-many-requests": "Too many attempts. Try again later.",
+      "auth/network-request-failed": "Network error. Check your connection.",
+      "auth/operation-not-allowed": "Email/password sign-in is not enabled in Firebase."
+    };
 
-/* =========================================
-   24. NOTIFICATIONS
-========================================= */
-
-document.getElementById("notificationBtn").addEventListener(
-  "click",
-  () => {
-    showToast("No new demonstration notifications.");
+    return errors[error.code] || "Something went wrong. Please try again.";
   }
-);
 
+  async function withButton(button, operation) {
+    const original = button.textContent;
+    button.disabled = true;
+    button.textContent = "Please wait...";
 
-/* =========================================
-   25. APPLICATION RENDERER
-========================================= */
-
-function renderAll() {
-  renderMarketStrip();
-  renderMetrics();
-  renderTopHoldings();
-  renderPortfolioTable();
-  renderExploreTable(
-    document.getElementById("stockSearch").value
-  );
-  renderWatchlist();
-  renderOrders();
-  renderTradeOptions();
-  renderChart(
-    document.querySelector(".period-btn.active")?.dataset.period || "1D"
-  );
-}
-
-
-/* =========================================
-   26. KEYBOARD SUPPORT
-========================================= */
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    document.getElementById("orderModal").classList.remove("open");
-    document.getElementById("sidebar").classList.remove("open");
-    pendingOrder = null;
+    try {
+      await operation();
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+    }
   }
-});
 
+  $("showRegister").addEventListener("click", () => showForm("register"));
+  $("showLogin").addEventListener("click", () => showForm("login"));
+  $("backToLogin").addEventListener("click", () => showForm("login"));
+  $("forgotButton").addEventListener("click", () => showForm("reset"));
 
-/* =========================================
-   27. INITIALIZE
-========================================= */
+  // REGISTER CUSTOMER
+  forms.register.addEventListener("submit", async event => {
+    event.preventDefault();
 
-function initializeApplication() {
-  renderAll();
+    const button = forms.register.querySelector("button[type=submit]");
+    const name = $("fullName").value.trim();
+    const email = $("registerEmail").value.trim();
+    const password = $("registerPassword").value;
+    const confirm = $("confirmPassword").value;
 
-  console.info(
-    "Independent brokerage demo initialized successfully."
-  );
-}
+    if (name.length < 2) {
+      message("registerMessage", "Enter your full name.");
+      return;
+    }
 
-initializeApplication();
+    if (password.length < 8) {
+      message("registerMessage", "Password must be at least 8 characters.");
+      return;
+    }
 
+    if (password !== confirm) {
+      message("registerMessage", "Your passwords do not match.");
+      return;
+    }
+
+    try {
+      await withButton(button, async () => {
+        const credential = await createUserWithEmailAndPassword(
+          auth, email, password
+        );
+
+        const user = credential.user;
+
+        await updateProfile(user, {
+          displayName: name
+        });
+
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          fullName: name,
+          email: user.email,
+          createdAt: serverTimestamp(),
+          emailVerified: false,
+          accountType: "customer"
+        });
+
+        await sendEmailVerification(user);
+      });
+
+      message(
+        "registerMessage",
+        "Your account has been created. A verification email has been sent.",
+        "success"
+      );
+
+    } catch (error) {
+      message("registerMessage", firebaseError(error));
+    }
+  });
+
+  // LOGIN CUSTOMER
+  forms.login.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = forms.login.querySelector("button[type=submit]");
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+
+    try {
+      await withButton(button, async () => {
+        const persistence = $("rememberMe")?.checked
+          ? browserLocalPersistence
+          : browserSessionPersistence;
+
+        await setPersistence(auth, persistence);
+
+        await signInWithEmailAndPassword(auth, email, password);
+      });
+
+    } catch (error) {
+      message("loginMessage", firebaseError(error));
+    }
+  });
+
+  // PASSWORD RESET
+  forms.reset.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = forms.reset.querySelector("button[type=submit]");
+    const email = $("resetEmail").value.trim();
+
+    try {
+      await withButton(button, async () => {
+        await sendPasswordResetEmail(auth, email);
+      });
+
+      message(
+        "resetMessage",
+        "If an account exists for that address, a password reset email will be sent.",
+        "success"
+      );
+
+    } catch (error) {
+      message("resetMessage", firebaseError(error));
+    }
+  });
+
+  // EMAIL VERIFICATION
+  $("verifyButton").addEventListener("click", async () => {
+    if (!auth.currentUser) return;
+
+    try {
+      await sendEmailVerification(auth.currentUser);
+
+      alert("Verification email sent. Please check your inbox.");
+    } catch (error) {
+      alert(firebaseError(error));
+    }
+  });
+
+  // LOGOUT
+  $("logoutButton").addEventListener("click", async () => {
+    await signOut(auth);
+  });
+
+  // AUTHENTICATION STATE:
+  // This protects the dashboard from signed-out visitors.
+  onAuthStateChanged(auth, async user => {
+    if (!user) {
+      dashboard.classList.add("hidden");
+      authArea.classList.remove("hidden");
+      $("headerLabel").textContent = "Secure brokerage access";
+      showForm("login");
+      return;
+    }
+
+    try {
+      await user.reload();
+
+      const currentUser = auth.currentUser;
+      const profileRef = doc(db, "users", currentUser.uid);
+      const profileSnapshot = await getDoc(profileRef);
+
+      let profile = {};
+
+      if (profileSnapshot.exists()) {
+        profile = profileSnapshot.data();
+      } else {
+        // Recover a missing profile document without losing the account.
+        profile = {
+          fullName: currentUser.displayName || "Customer",
+          email: currentUser.email
+        };
+
+        await setDoc(profileRef, {
+          uid: currentUser.uid,
+          fullName: profile.fullName,
+          email: profile.email,
+          createdAt: serverTimestamp(),
+          emailVerified: currentUser.emailVerified,
+          accountType: "customer"
+        });
+      }
+
+      $("customerName").textContent =
+        profile.fullName || currentUser.displayName || "Customer";
+
+      $("profileName").textContent =
+        profile.fullName || currentUser.displayName || "Customer";
+
+      $("profileEmail").textContent = currentUser.email || "";
+      $("profileId").textContent = currentUser.uid;
+
+      $("verificationStatus").textContent = currentUser.emailVerified
+        ? "Email verified"
+        : "Email verification required";
+
+      $("emailStatus").textContent = currentUser.emailVerified
+        ? "Your email address has been verified."
+        : "Please verify your email address to complete account setup.";
+
+      $("verifyButton").classList.toggle(
+        "hidden", currentUser.emailVerified
+      );
+
+      authArea.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      $("headerLabel").textContent = "Customer account";
+
+    } catch (error) {
+      console.error("Could not load customer profile:", error);
+
+      authArea.classList.remove("hidden");
+      dashboard.classList.add("hidden");
+
+      alert(
+        "Your account is authenticated, but the customer profile could not be loaded. Check your Firestore setup and security rules."
+      );
+    }
+  });
 </script>
 
 </body>
