@@ -663,379 +663,60 @@
 
 
 <script type="module">
-
   import { initializeApp } from
     "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-
   import {
     getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    sendPasswordResetEmail,
-    sendEmailVerification,
-    updateProfile,
     onAuthStateChanged,
-    signOut,
-    setPersistence,
-    browserLocalPersistence,
-    browserSessionPersistence
+    signOut
   } from
     "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-
   import {
     getFirestore,
     doc,
-    setDoc,
-    getDoc,
-    serverTimestamp
+    getDoc
   } from
     "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-
-  // FIREBASE CONFIGURATION
-
   const firebaseConfig = {
-    apiKey: "AIzaSyDrt0qTap--Ns6QSURZO7TiGjXBaNE8gpM",
-    authDomain: "sofi-invest.firebaseapp.com",
-    projectId: "sofi-invest",
-    storageBucket: "sofi-invest.firebasestorage.app",
-    messagingSenderId: "999078951794",
-    appId: "1:999078951794:web:6064de162fbdb1cd473beb"
+    apiKey:"AIzaSyDrt0qTap--Ns6QSURZO7TiGjXBaNE8gpM",
+    authDomain:"sofi-invest.firebaseapp.com",
+    projectId:"sofi-invest",
+    storageBucket:"sofi-invest.firebasestorage.app",
+    messagingSenderId:"999078951794",
+    appId:"1:999078951794:web:6064de162fbdb1cd473beb"
   };
-
-
-  // INITIALIZE FIREBASE
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  const $ = id => document.getElementById(id);
-
-  const authArea = $("authArea");
-  const dashboard = $("dashboard");
-
-  const forms = {
-    login: $("loginForm"),
-    register: $("registerForm"),
-    reset: $("resetForm")
-  };
-
-
-  // FORM NAVIGATION
-
-  function showForm(name) {
-    Object.entries(forms).forEach(([key, form]) => {
-      form.classList.toggle("hidden", key !== name);
-    });
-
-    document.querySelectorAll(".message").forEach(el => {
-      el.className = "message";
-      el.textContent = "";
-    });
-  }
-
-  $("showRegister").addEventListener("click", () => showForm("register"));
-  $("showLogin").addEventListener("click", () => showForm("login"));
-  $("backToLogin").addEventListener("click", () => showForm("login"));
-
-  $("forgotButton").addEventListener("click", () => {
-    $("resetEmail").value = $("loginEmail").value.trim();
-    showForm("reset");
-  });
-
-
-  // MESSAGES
-
-  function message(id, text, type = "error") {
-    const element = $(id);
-    element.textContent = text;
-    element.className = `message show ${type}`;
-  }
-
-
-  // ERROR HANDLING
-
-  function firebaseError(error) {
-    const errors = {
-      "auth/email-already-in-use": "This email already has an account.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Choose a stronger password.",
-      "auth/invalid-credential": "Email or password is incorrect.",
-      "auth/user-disabled": "This account has been disabled.",
-      "auth/too-many-requests": "Too many attempts. Try again later.",
-      "auth/network-request-failed": "Check your internet connection.",
-      "auth/operation-not-allowed": "Enable Email/Password in Firebase Authentication.",
-      "auth/unauthorized-domain": "Add your website domain to Firebase authorized domains.",
-      "permission-denied": "Firestore permission denied. Check your database rules."
-    };
-
-    return errors[error.code] ||
-      "Something went wrong. Please try again.";
-  }
-
-
-  // BUTTON LOADING
-
-  async function withButton(button, operation) {
-    const original = button.textContent;
-
-    button.disabled = true;
-    button.textContent = "Please wait...";
-
-    try {
-      await operation();
-    } finally {
-      button.disabled = false;
-      button.textContent = original;
-    }
-  }
-
-
-  // REGISTRATION
-
-  forms.register.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const button = forms.register.querySelector('button[type="submit"]');
-
-    const name = $("fullName").value.trim();
-    const email = $("registerEmail").value.trim();
-    const password = $("registerPassword").value;
-    const confirm = $("confirmPassword").value;
-
-    if (name.length < 2) {
-      message("registerMessage", "Enter your full name.");
-      return;
-    }
-
-    if (password.length < 8) {
-      message("registerMessage", "Password must contain at least 8 characters.");
-      return;
-    }
-
-    if (password !== confirm) {
-      message("registerMessage", "Your passwords do not match.");
-      return;
-    }
-
-    try {
-      await withButton(button, async () => {
-        const credential = await createUserWithEmailAndPassword(
-          auth, email, password
-        );
-
-        const user = credential.user;
-
-        await updateProfile(user, { displayName: name });
-
-        await setDoc(doc(db, "users", user.uid), {
-          uid: user.uid,
-          fullName: name,
-          email: user.email,
-          createdAt: serverTimestamp(),
-          emailVerified: false,
-          accountType: "customer"
-        });
-
-        await sendEmailVerification(user);
-      });
-
-      message(
-        "registerMessage",
-        "Your account has been created. Check your email for verification.",
-        "success"
-      );
-
-    } catch (error) {
-      console.error("Registration error:", error);
-      message("registerMessage", firebaseError(error));
-    }
-  });
-
-
-  // LOGIN
-
-  forms.login.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const button = forms.login.querySelector('button[type="submit"]');
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
-
-    try {
-      await withButton(button, async () => {
-        const persistence = $("rememberMe").checked
-          ? browserLocalPersistence
-          : browserSessionPersistence;
-
-        await setPersistence(auth, persistence);
-
-        await signInWithEmailAndPassword(auth, email, password);
-      });
-
-    } catch (error) {
-      console.error("Login error:", error);
-      message("loginMessage", firebaseError(error));
-    }
-  });
-
-
-  // PASSWORD RECOVERY
-
-  forms.reset.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const button = forms.reset.querySelector('button[type="submit"]');
-    const email = $("resetEmail").value.trim();
-
-    try {
-      await withButton(button, async () => {
-        await sendPasswordResetEmail(auth, email);
-      });
-
-      message(
-        "resetMessage",
-        "If an account exists for that email, a reset link will be sent.",
-        "success"
-      );
-
-    } catch (error) {
-      console.error("Password reset error:", error);
-      message("resetMessage", firebaseError(error));
-    }
-  });
-
-
-  // EMAIL VERIFICATION
-
-  $("verifyButton").addEventListener("click", async () => {
-    if (!auth.currentUser) return;
-
-    const button = $("verifyButton");
-
-    try {
-      await withButton(button, async () => {
-        await sendEmailVerification(auth.currentUser);
-      });
-
-      alert("Verification email sent. Check your inbox.");
-
-    } catch (error) {
-      alert(firebaseError(error));
-    }
-  });
-
-
-  function renderVerification(user) {
-    $("verificationStatus").textContent =
-      user.emailVerified ? "Email verified" : "Email verification required";
-
-    $("emailStatus").textContent =
-      user.emailVerified
-        ? "Your email address has been verified."
-        : "Please verify your email address.";
-
-    $("verifyButton").classList.toggle("hidden", user.emailVerified);
-  }
-
-
-  $("refreshVerification").addEventListener("click", async () => {
-    if (!auth.currentUser) return;
-
-    try {
-      await auth.currentUser.reload();
-      renderVerification(auth.currentUser);
-    } catch (error) {
-      alert(firebaseError(error));
-    }
-  });
-
-
-  // LOGOUT
-
-  $("logoutButton").addEventListener("click", async () => {
-    try {
-      await signOut(auth);
-    } catch (error) {
-      alert(firebaseError(error));
-    }
-  });
-
-
-  // AUTHENTICATION STATE
-
   onAuthStateChanged(auth, async user => {
-
     if (!user) {
-      dashboard.classList.add("hidden");
-      authArea.classList.remove("hidden");
-
-      $("headerLabel").textContent = "Account access";
-
-      showForm("login");
+      window.location.replace("index.html");
       return;
     }
 
+    let name = user.displayName || "John";
+
     try {
-      await user.reload();
-
-      const currentUser = auth.currentUser;
-
-      const profileRef = doc(db, "users", currentUser.uid);
-      const snapshot = await getDoc(profileRef);
-
-      let profile;
-
-      if (snapshot.exists()) {
-        profile = snapshot.data();
-      } else {
-        profile = {
-          fullName: currentUser.displayName || "Customer",
-          email: currentUser.email
-        };
-
-        await setDoc(profileRef, {
-          uid: currentUser.uid,
-          fullName: profile.fullName,
-          email: profile.email,
-          createdAt: serverTimestamp(),
-          emailVerified: currentUser.emailVerified,
-          accountType: "customer"
-        });
+      const snapshot = await getDoc(doc(db, "users", user.uid));
+      if (snapshot.exists() && snapshot.data().fullName) {
+        name = snapshot.data().fullName;
       }
-
-      $("customerName").textContent =
-        profile.fullName || "Customer";
-
-      $("profileName").textContent =
-        profile.fullName || "Customer";
-
-      $("profileEmail").textContent =
-        currentUser.email || "";
-
-      $("profileId").textContent =
-        currentUser.uid;
-
-      renderVerification(currentUser);
-
-      authArea.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-
-      $("headerLabel").textContent = "Customer account";
-
     } catch (error) {
-      console.error("Profile loading error:", error);
-
-      authArea.classList.remove("hidden");
-      dashboard.classList.add("hidden");
-
-      alert(
-        "Your account is authenticated, but your profile could not load. Check Firestore security rules."
-      );
+      console.error("Could not load profile:", error);
     }
+
+    const firstName = name.trim().split(/\s+/)[0] || "John";
+    document.getElementById("welcomeName").textContent = firstName;
+    document.getElementById("accountName").textContent = name;
   });
 
+  document.getElementById("signoutButton").addEventListener("click", async () => {
+    await signOut(auth);
+    window.location.replace("index.html");
+  });
 </script>
 
 </body>
