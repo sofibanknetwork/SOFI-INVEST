@@ -7,61 +7,133 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --navy:#102b4e;
-      --blue:#0875ed;
-      --light-blue:#edf4ff;
-      --background:#f4f7fb;
-      --border:#dde5ef;
-      --text:#172b46;
-      --muted:#74839a;
-      --white:#fff;
-      --green:#13865e;
-    }
-
+    :root { --navy:#102b4e; --blue:#0875ed; --light-blue:#edf4ff; --background:#f4f7fb; --border:#dde5ef; --text:#172b46; --muted:#74839a; --white:#fff; --green:#13865e; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body {
-      min-height:100vh;
-      font-family:Inter,Arial,sans-serif;
-      background:var(--background);
-      color:var(--text);
-    }
+    body { min-height:100vh; font-family:Inter,Arial,sans-serif; background:var(--background); color:var(--text); }
     button { font:inherit; cursor:pointer; }
-    .hidden { display:none !important; }
-
-    .sidebar {
-      position:fixed;
-      inset:0 auto 0 0;
-      width:250px;
-      background:var(--white);
-      border-right:1px solid var(--border);
-      padding:28px 22px;
-      display:flex;
-      flex-direction:column;
-      z-index:10;
-    }
+    .sidebar { position:fixed; inset:0 auto 0 0; width:250px; background:var(--white); border-right:1px solid var(--border); padding:28px 22px; display:flex; flex-direction:column; z-index:10; }
     .logo { font-size:23px; font-weight:800; margin-bottom:42px; }
     .logo span { color:var(--blue); }
     .nav { display:grid; gap:8px; }
-    .nav button {
-      border:0;
-      background:transparent;
-      color:#607089;
-      padding:13px 14px;
-      border-radius:8px;
-      text-align:left;
-      font-weight:600;
-      font-size:14px;
+    .nav button { border:0; background:transparent; color:#607089; padding:13px 14px; border-radius:8px; text-align:left; font-weight:600; font-size:14px; }
+    .nav button.active, .nav button:hover { background:var(--light-blue); color:var(--blue); }
+    .main { margin-left:250px; min-height:100vh; padding:42px 48px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; }
+    .top h1 { font-size:32px; margin-bottom:6px; }
+    .top p { color:var(--muted); font-size:14px; }
+    .signout { border:1px solid var(--border); background:var(--white); color:var(--text); border-radius:8px; padding:11px 16px; font-weight:700; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:22px; }
+    .stat, .panel { background:var(--white); border:1px solid var(--border); border-radius:12px; }
+    .stat { padding:22px; }
+    .stat-label { color:var(--muted); font-size:13px; margin-bottom:10px; }
+    .stat-value { font-size:24px; font-weight:800; }
+    .positive { color:var(--green); }
+    .account-card { width:100%; border:0; background:var(--navy); color:var(--white); border-radius:14px; padding:28px; margin-bottom:22px; text-align:left; }
+    .account-card small { color:#c4d4e7; }
+    .account-card h2 { font-size:22px; margin:10px 0 5px; }
+    .account-card strong { display:block; margin-top:20px; font-size:32px; }
+    .account-card .name { margin-top:7px; color:#d8e4f2; }
+    .grid { display:grid; grid-template-columns:1.4fr 1fr; gap:22px; }
+    .panel { padding:24px; }
+    .panel h3 { margin-bottom:18px; font-size:17px; }
+    .transaction { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid var(--border); }
+    .transaction:last-child { border-bottom:0; }
+    .transaction small { display:block; color:var(--muted); margin-top:4px; }
+    .transaction strong { font-size:14px; }
+    .actions { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .action { border:1px solid var(--border); background:var(--white); border-radius:9px; min-height:82px; color:var(--text); font-weight:700; }
+    .action:hover { border-color:var(--blue); color:var(--blue); }
+    @media(max-width:900px) {
+      .sidebar { position:static; width:100%; height:auto; border-right:0; border-bottom:1px solid var(--border); }
+      .logo { margin-bottom:20px; }
+      .nav { grid-template-columns:repeat(4,1fr); }
+      .nav button { text-align:center; }
+      .main { margin-left:0; padding:28px 20px; }
+      .stats { grid-template-columns:1fr; }
+      .grid { grid-template-columns:1fr; }
     }
-    .nav button.active,
-    .nav button:hover { background:var(--light-blue); color:var(--blue); }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">SoFi-Invest<span>.</span></div>
+    <nav class="nav" aria-label="Dashboard navigation">
+      <button class="active" type="button">Overview</button>
+      <button type="button">Investments</button>
+      <button type="button">Transactions</button>
+      <button type="button">Profile</button>
+    </nav>
+  </aside>
 
-    .main {
-      margin-left:250px;
-      min-height:100vh;
-      padding:42px 48px;
-    }
-    .top {
-     
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1>Welcome, <span id="welcomeName">Customer</span></h1>
+        <p>Your portfolio overview</p>
+      </div>
+      <button class="signout" id="signoutButton" type="button">Sign out</button>
+    </header>
+
+    <section class="stats" aria-label="Portfolio statistics">
+      <article class="stat"><div class="stat-label">Total portfolio value</div><div class="stat-value">$2,500,000.00</div></article>
+      <article class="stat"><div class="stat-label">Total gain</div><div class="stat-value positive">+$48,250.32</div></article>
+      <article class="stat"><div class="stat-label">Available to trade</div><div class="stat-value">$2,500,000.00</div></article>
+    </section>
+
+    <button class="account-card" type="button" aria-label="401k IRA account">
+      <small>Brokerage</small>
+      <h2>401k IRA</h2>
+      <div class="name" id="accountName">Customer</div>
+      <strong>$2,500,000.00</strong>
+      <small>Available balance</small>
+    </button>
+
+    <section class="grid">
+      <article class="panel">
+        <h3>Transaction history</h3>
+        <div class="transaction"><div><strong>Dividend received</strong><small>December 4, 2026</small></div><strong class="positive">+$1,280.50</strong></div>
+        <div class="transaction"><div><strong>Market purchase</strong><small>December 2, 2026</small></div><strong>-$4,850.00</strong></div>
+        <div class="transaction"><div><strong>Interest payment</strong><small>November 28, 2026</small></div><strong class="positive">+$426.18</strong></div>
+      </article>
+      <article class="panel">
+        <h3>Quick actions</h3>
+        <div class="actions"><button class="action" type="button">Add funds</button><button class="action" type="button">Transfer</button><button class="action" type="button">Trade</button><button class="action" type="button">Statements</button></div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey:"AIzaSyDrt0qTap--Ns6QSURZO7TiGjXBaNE8gpM",
+      authDomain:"sofi-invest.firebaseapp.com",
+      projectId:"sofi-invest",
+      storageBucket:"sofi-invest.firebasestorage.app",
+      messagingSenderId:"999078951794",
+      appId:"1:999078951794:web:6064de162fbdb1cd473beb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        window.location.replace("./index.html");
+        return;
+      }
+
+      const name = user.displayName || "Customer";
+      document.getElementById("welcomeName").textContent = name.trim().split(/\s+/)[0] || "Customer";
+      document.getElementById("accountName").textContent = name;
+    });
+
+    document.getElementById("signoutButton").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.replace("./index.html");
+    });
+  </script>
+</body>
+</html>
